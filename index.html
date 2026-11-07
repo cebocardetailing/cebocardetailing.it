@@ -1,17 +1,12 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="it">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Cebo Car Detailing</title>
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
-<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>Cebo Car Detailing · Car detailing a domicilio</title>
+<meta name="theme-color" content="#040506">
+<link rel="icon" href="logo.png">
 <meta name="description" content="Car detailing a domicilio in Veneto e Lombardia. Listino 2027 per privati e autorivenditori: interno, lucidatura, Esperienza Cebo.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&display=swap">
 <style>
 /* Layout: floating island nav; cinematic full-bleed hero with an inline photo pill in the headline; gapless bento of services
    built from crops of the real van; pinned split for the extras; scrubbed text reveal for Esperienza; horizontal accordion
@@ -29,7 +24,8 @@
   --cyan:#5DE1E6;
   --cyan-soft:rgba(93,225,230,.14);
   --on-cyan:#021416;
-  --f:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --fd:"Inter Display","Inter",system-ui,sans-serif;
   --spring:cubic-bezier(.32,.72,0,1);
   --r:28px;
   color-scheme:dark;
@@ -115,12 +111,10 @@ section{padding-block:clamp(64px,8vw,112px)}
 /* Hero */
 .hero{position:relative;min-height:clamp(640px,96dvh,900px);display:grid;align-items:end;padding:120px 0 64px;isolation:isolate;overflow:hidden}
 .hero-bg{position:absolute;inset:0;z-index:-2}
-.hero-logo{position:absolute;top:calc(22px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:2;display:block;line-height:0}
-.hero-logo img{width:170px;height:auto;filter:drop-shadow(0 6px 22px rgba(0,0,0,.55))}
-@media (max-width:700px){.hero-logo{top:calc(clamp(84px,11svh,120px) + env(safe-area-inset-top,0px));width:min(56vw,260px)}.hero-logo img{width:100%}}
 .hero-bg img{width:100%;height:100%;object-fit:cover;object-position:50% 55%;transform:scale(1.08);filter:saturate(.9) contrast(1.05)}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(120% 80% at 50% 10%,rgba(4,5,6,.15),rgba(4,5,6,.78) 55%,var(--bg) 92%),linear-gradient(180deg,rgba(4,5,6,.55),rgba(4,5,6,0) 30%)}
 .hero .wrap{display:grid;gap:30px;justify-items:center;text-align:center}
+.hero-logo{position:absolute;top:calc(clamp(84px,9vw,120px) + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:clamp(230px,54vw,440px);height:auto;z-index:2;filter:drop-shadow(0 6px 22px rgba(0,0,0,.55))}
 .hero h1{font-size:clamp(2.6rem,1.2rem + 5.2vw,6.2rem);font-weight:600;letter-spacing:-.04em;line-height:1;max-width:16ch}
 .hero h1 em{font-style:normal;color:var(--cyan)}
 .hero .sub{text-align:center;color:#c6d0d3;max-width:46ch}
@@ -268,8 +262,8 @@ section{padding-block:clamp(64px,8vw,112px)}
 .plusrow{display:flex;align-items:center;gap:16px}
 .plus{font-size:clamp(3.4rem,2.6rem + 3vw,5.2rem);font-weight:700;letter-spacing:-.04em;line-height:.85;color:var(--cyan)}
 .plusrow p{color:#c9d3d6;font-size:.9rem;max-width:30ch}
-.trio{display:grid;gap:8px}
-.trio div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;padding:11px 14px;border-radius:14px;background:rgba(4,5,6,.55);box-shadow:inset 0 0 0 1px var(--hair);font-size:.84rem;color:var(--muted);backdrop-filter:none}
+.trio{display:grid;gap:0;border-top:1px solid var(--hair-2)}
+.trio div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;padding:12px 2px;border-bottom:1px solid var(--hair-2);font-size:.9rem;color:#b9c4c8}
 .trio strong{display:block;color:var(--fg);font-weight:600;font-size:.92rem}
 .trio .ic{color:var(--cyan)}
 .exp-right .buyrow{padding-top:4px}
@@ -315,7 +309,7 @@ html.locked{overflow:hidden}
 .sh-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,14,17,.15) 0%,rgba(11,14,17,.55) 50%,var(--core) 100%)}
 .sh-hero::after{content:"";position:absolute;left:24px;bottom:0;width:56px;height:3px;border-radius:3px;background:var(--cyan)}
 .sh-hero > *{position:relative}
-.sh-badge{width:52px;height:52px;flex:none;border-radius:16px;display:grid;place-items:center;background:var(--cyan);color:var(--on-cyan);box-shadow:0 12px 30px -10px rgba(93,225,230,.6)}
+.sh-badge{width:52px;height:52px;flex:none;border-radius:16px;display:grid;place-items:center;background:var(--cyan);color:var(--on-cyan);box-shadow:0 12px 26px -12px rgba(0,0,0,.7)}
 .sh-badge .ic{width:26px;height:26px;stroke-width:1.7}
 .sheet-t{font-size:clamp(1.8rem,1.3rem + 1.6vw,2.5rem);font-weight:600;letter-spacing:-.04em;line-height:1;margin:0}
 .sh-in{padding:20px 24px 24px;display:grid;gap:16px}
@@ -357,6 +351,7 @@ html.locked{overflow:hidden}
 /* ---------- Black Friday ---------- */
 @font-face{font-family:"Inter Display";src:url(fonts/InterDisplay-Black.woff2) format("woff2");font-weight:900;font-display:swap}
 @font-face{font-family:"Inter";src:url(fonts/Inter-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Inter";src:url(fonts/Inter-SemiBold.woff) format("woff");font-weight:400 600;font-display:swap}
 .bf-off .bf-only{display:none!important}
 .bf{padding-block:clamp(22px,3vw,36px) 0}
 .bf-coupon{--stub:200px;--n:11px;position:relative;display:grid;grid-template-columns:minmax(0,1fr) var(--stub);max-width:860px;margin:0 auto;border-radius:18px;background:var(--cyan);color:var(--on-cyan);filter:drop-shadow(0 18px 30px rgba(0,0,0,.5));
@@ -409,9 +404,223 @@ html.locked{overflow:hidden}
 .js .up{transform:translateY(48px);opacity:.001;filter:blur(8px);transition:transform 1.1s var(--spring),opacity 1.1s var(--spring),filter 1.1s var(--spring)}
 .js .up.in{transform:none;opacity:1;filter:none}
 @media (prefers-reduced-motion:reduce){.js .up{transform:none;opacity:1;filter:none}}
+/* ===== carrello ===== */
+.ask.add{border:0;cursor:pointer;color:var(--fg);font:inherit;font-size:.9rem;font-weight:600}
+.bento .ask.add{font-size:.84rem}
+.ask.add.in{background:var(--cyan);color:var(--on-cyan);box-shadow:none}
+.ask.add.in i{background:var(--on-cyan);color:var(--cyan)}
+.xt{grid-template-columns:auto minmax(0,1fr) auto}
+.xt-adds{grid-column:2/-1;display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.xt-add{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px 0 8px;border:0;border-radius:999px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px var(--hair-2);color:var(--fg);font:inherit;font-size:.8rem;font-weight:600;cursor:pointer;transition:background .3s var(--spring),color .3s}
+.xt-add .ic{width:16px;height:16px;padding:3px;box-sizing:content-box;border-radius:999px;background:var(--cyan);color:var(--on-cyan)}
+.xt-add.in{background:var(--cyan);color:var(--on-cyan);box-shadow:none}
+.xt-add.in .ic{background:var(--on-cyan);color:var(--cyan)}
+.cart-fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:31;width:62px;height:62px;border:0;border-radius:999px;display:grid;place-items:center;background:var(--cyan);color:var(--on-cyan);cursor:pointer;box-shadow:0 18px 34px -14px rgba(0,0,0,.8),0 0 0 6px rgba(4,5,6,.55);transition:bottom .5s var(--spring),transform .35s var(--spring)}
+.cart-fab .ic{width:26px;height:26px;stroke-width:1.9}
+.cart-n{position:absolute;top:-4px;right:-4px;min-width:24px;height:24px;padding:0 6px;border-radius:999px;display:grid;place-items:center;background:#040506;color:var(--cyan);font-size:.78rem;font-weight:700;box-shadow:inset 0 0 0 1.5px var(--cyan)}
+.cart-fab.bump{animation:bump .5s var(--spring)}
+@keyframes bump{30%{transform:scale(1.16)}}
+.island.show ~ .cart-fab{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+.cart-in{padding:22px 22px 24px;display:grid;gap:14px}
+.cart-h{display:grid;gap:4px;padding-right:48px}
+.cart-h small{font-size:.74rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+.cart-who{font-size:.86rem;color:var(--muted)}
+.cart-list{display:grid;gap:0;border-top:1px solid var(--hair)}
+.cart-it{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--hair)}
+.cart-it strong{display:block;font-size:.95rem;font-weight:600;line-height:1.25}
+.cart-it span{display:block;font-size:.76rem;color:var(--muted)}
+.cart-it b{font-size:.95rem;font-weight:600;white-space:nowrap}
+.cart-it b.inc{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--cyan)}
+.cart-rm{width:34px;height:34px;border:0;border-radius:999px;display:grid;place-items:center;background:rgba(255,255,255,.06);color:var(--muted);cursor:pointer}
+.cart-rm .ic{width:14px;height:14px}
+.cart-tot{display:grid;gap:4px;padding:14px 16px;border-radius:18px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px var(--hair)}
+.cart-tot div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:.88rem;color:var(--muted)}
+.cart-tot .fin{color:var(--fg);font-size:1rem;font-weight:600}
+.cart-tot .fin b{font-size:1.5rem;color:var(--cyan);letter-spacing:-.02em}
+.cart-tot .bfl b{color:var(--cyan)}
+.cart-note{margin:0;font-size:.8rem;color:var(--muted);line-height:1.5}
+.cart-acts{display:grid;gap:10px}
+.cart-acts .btn{justify-content:space-between}
+.cart-clear{all:unset;cursor:pointer;justify-self:center;font-size:.8rem;color:var(--muted);text-decoration:underline;padding:6px}
+.cart-empty{padding:10px 0;color:var(--muted)}
+/* regole carrello */
+.xt-add.off{opacity:.45}
+.xp-note{margin:0 0 10px;padding:10px 14px;border-radius:14px;background:var(--cyan-soft);color:var(--cyan);font-size:.82rem;font-weight:600}
+.cart-hint{position:fixed;left:50%;top:calc(16px + env(safe-area-inset-top,0px));transform:translate(-50%,-140%);z-index:70;width:min(520px,calc(100% - 32px));padding:12px 16px;border-radius:16px;background:rgba(10,13,16,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px rgba(93,225,230,.45),0 20px 40px -20px #000;color:var(--fg);font-size:.86rem;line-height:1.4;transition:transform .5s var(--spring);pointer-events:none}
+.cart-hint.on{transform:translate(-50%,0)}
+@media (max-width:600px){.cart-in{padding:18px 16px calc(22px + env(safe-area-inset-bottom,0px))}}
+
+/* ===== Sistema tipografico Cebo: titoli Inter Display Black maiuscolo ravvicinato, testi Inter SemiBold ===== */
+body{font-weight:600;letter-spacing:-.003em}
+.hero h1,.h2,.card h3,.cta .big,.sheet-t,.slice h3,.m-txt strong,.note-core h3,.xp-tt strong,.price b,.plus,.slice .fig,.phone,.sh-tiers b,.cart-tot .fin b,.cp-pct,.seal b{font-family:var(--fd);font-weight:900;letter-spacing:-.03em;word-spacing:.06em}
+.hero h1{font-size:clamp(2.3rem,1.1rem + 4.6vw,5.6rem);line-height:.9;max-width:14ch}
+.h2{font-size:clamp(2rem,1.2rem + 3.2vw,4.2rem);line-height:.92}
+.card h3{font-size:clamp(1.35rem,1rem + .8vw,1.75rem);line-height:.95}
+.slice h3{font-size:clamp(1.05rem,.8rem + .55vw,1.35rem);line-height:.95}
+.slice:not(.on) h3{font-size:clamp(.95rem,.7rem + .45vw,1.12rem)}
+.has-seal:has(> .seal:not([style*="none"])) h3{padding-right:84px}
+@media (max-width:640px){.has-seal:has(> .seal:not([style*="none"])) h3{padding-right:74px}}
+.m-txt strong{font-size:clamp(1.3rem,1rem + 1.4vw,1.9rem);line-height:1}
+.note-core h3,.xp-tt strong{letter-spacing:-.02em;line-height:1}
+.sheet-t{font-size:clamp(1.6rem,1.2rem + 1.4vw,2.3rem);line-height:.95}
+.cta .big{font-size:clamp(2.8rem,1.2rem + 6.4vw,6rem);line-height:.9}
+.price b{letter-spacing:-.03em;line-height:.9}
+.phone{letter-spacing:-.02em}
+.btn,.ask,.chip{font-weight:700}
+/* microtesti leggibili (minimo 11px) */
+.cp-stub small,.copy,.bf-info dt,.cart-it b.inc{font-size:.72rem}
+.seal{width:96px;height:96px;gap:2px}
+.seal small{display:block;font:700 .72rem/1 "Inter",var(--f);letter-spacing:.04em}
+.seal b{font-size:1.35rem}
+.exp-core .seal{width:104px;height:104px}.exp-core .seal b{font-size:1.5rem}
+.xp .seal{width:78px;height:78px;gap:1px}.xp .seal small{font-size:.69rem;letter-spacing:.02em}.xp .seal b{font-size:1rem}
+.has-seal:has(> .seal:not([style*="none"])) h3{padding-right:96px}
+@media (max-width:640px){.seal{width:88px;height:88px}.seal small{font-size:.69rem}.seal b{font-size:1.2rem}.exp-core .seal{width:92px;height:92px}.has-seal:has(> .seal:not([style*="none"])) h3{padding-right:86px}}
+html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+[hidden]:not([hidden=until-found i]){display:none!important}
+/* superfici del browser nel colore del brand */
+html{scrollbar-color:rgba(93,225,230,.45) #040506}
+input,textarea{caret-color:var(--cyan)}
+
+
+/* ===== finestra carrello in stile Cebo ===== */
+.sheet-body:has(.cart-in){background:#060A0C}
+.cart-in{padding:0;display:block}
+.ct-top{background:#000;padding:20px 64px 16px 22px;display:flex;align-items:center}
+.ct-logo{height:40px;width:auto}
+.ct-band{position:relative;background:var(--cyan);color:var(--on-cyan);padding:20px 22px 22px;display:grid;gap:8px;overflow:hidden}
+.ct-t{margin:0;font:900 clamp(1.9rem,1.4rem + 1.8vw,2.6rem)/.9 var(--fd);letter-spacing:-.03em;word-spacing:.06em;padding-right:96px}
+.ct-who{display:inline-flex;align-items:center;gap:8px;justify-self:start;margin:0;padding:6px 12px 6px 9px;border-radius:999px;background:var(--on-cyan);color:var(--cyan);font-size:.82rem;font-weight:700}
+.ct-who .ic{width:16px;height:16px}
+.ct-seal.seal{top:50%;right:18px;margin-top:-46px;width:92px;height:92px;color:var(--cyan);filter:none;background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><polygon points='100.00,50.00 95.04,56.48 97.97,64.09 91.39,68.90 92.06,77.03 84.39,79.80 82.74,87.79 74.60,88.28 70.77,95.48 62.82,93.66 57.12,99.49 50.00,95.50 42.88,99.49 37.18,93.66 29.23,95.48 25.40,88.28 17.26,87.79 15.61,79.80 7.94,77.03 8.61,68.90 2.03,64.09 4.96,56.48 0.00,50.00 4.96,43.52 2.03,35.91 8.61,31.10 7.94,22.97 15.61,20.20 17.26,12.21 25.40,11.72 29.23,4.52 37.18,6.34 42.88,0.51 50.00,4.50 57.12,0.51 62.82,6.34 70.77,4.52 74.60,11.72 82.74,12.21 84.39,20.20 92.06,22.97 91.39,31.10 97.97,35.91 95.04,43.52' fill='%23060A0C'/><circle cx='50' cy='50' r='39' fill='none' stroke='%235DE1E6' stroke-width='1.2' stroke-dasharray='2.4 2.2'/></svg>")}
+.ct-body{padding:6px 22px 24px;display:grid;gap:4px}
+.ct-sec{padding:18px 0 6px}
+.ct-sec + .ct-sec{border-top:1px solid var(--hair)}
+.ct-h{display:flex;align-items:center;gap:9px;margin:0 0 12px;font:900 1rem/1 var(--fd);letter-spacing:-.01em;color:var(--fg)}
+.ct-h .ic{width:18px;height:18px;color:var(--cyan)}
+.ct-n{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 7px;border-radius:999px;background:var(--cyan);color:var(--on-cyan);font:800 .78rem/1 var(--f)}
+.ct-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ct-it{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:12px}
+.ct-th{width:54px;height:54px;border-radius:14px;overflow:hidden;flex:none;display:grid;place-items:center;background:#0f1417;box-shadow:inset 0 0 0 1px var(--hair)}
+.ct-th img{width:100%;height:100%;object-fit:cover}
+.ct-ic{background:var(--cyan-soft);color:var(--cyan);box-shadow:inset 0 0 0 1px rgba(93,225,230,.28)}
+.ct-ic .ic{width:24px;height:24px}
+.ct-tx strong{display:block;font-size:.98rem;font-weight:700;line-height:1.2}
+.ct-tx span{display:block;margin-top:2px;font-size:.8rem;color:var(--muted)}
+.ct-inc{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--cyan)}
+.ct-tip{display:flex;gap:8px;align-items:center;margin:12px 0 0;font-size:.84rem;color:var(--cyan)}
+.ct-tip .ic{width:16px;height:16px}
+.ct-form{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ct-f{display:grid;gap:6px}
+.ct-wide{grid-column:1/-1}
+.ct-f span{font-size:.78rem;font-weight:700;color:var(--muted)}
+.ct-f input{width:100%;height:50px;padding:0 14px;border:0;border-radius:14px;background:#0f1417;box-shadow:inset 0 0 0 1px var(--hair-2);color:var(--fg);font:600 1rem/1 var(--f);transition:box-shadow .25s}
+.ct-f input::placeholder{color:#6d7a80}
+.ct-f input:focus{outline:none;box-shadow:inset 0 0 0 2px var(--cyan)}
+.ct-help{margin:10px 0 0;font-size:.8rem;color:var(--muted);line-height:1.5}
+.ct-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 6px}
+.ct-steps span{display:grid;justify-items:center;gap:6px;text-align:center;padding:12px 6px;border-top:2px solid var(--cyan);font-size:.76rem;font-weight:700;line-height:1.25;color:var(--fg)}
+.ct-steps .ic{width:20px;height:20px;color:var(--cyan)}
+.cart-in .cart-acts{padding-top:8px}
+.ct-bf{margin:0;text-align:center;font-size:.8rem;font-weight:700;color:var(--cyan)}
+.cart-in .cart-empty{padding:18px 0}
+@media (max-width:600px){.cart-in{padding:0 0 env(safe-area-inset-bottom,0px)}.ct-top{padding:16px 60px 12px 18px}.ct-logo{height:34px}.ct-band{padding:18px}.ct-body{padding:4px 18px 22px}.ct-form{grid-template-columns:1fr}.ct-seal.seal{width:84px;height:84px;margin-top:-42px;right:14px}.ct-t{padding-right:88px}}
+
+/* ===== carrello tutto in una schermata ===== */
+.sheet-panel:has(.cart-in){max-height:calc(100svh - 32px);overflow:hidden}
+.ct-top{padding:12px 60px 10px 20px}.ct-logo{height:30px}
+.ct-band{padding:14px 20px 16px;gap:8px}
+.ct-t{font-size:clamp(1.55rem,1.2rem + 1.4vw,2.2rem)}
+.ct-seal.seal{width:80px;height:80px;margin-top:-40px}
+.ct-seal.seal b{font-size:1.15rem}
+.ct-body{padding:2px 20px 16px;gap:0}
+.ct-sec{padding:12px 0 4px}
+.ct-h{margin:0 0 8px;font-size:.86rem}
+.ct-list{gap:6px}
+.ct-it{gap:10px}
+.ct-th{width:42px;height:42px;border-radius:11px}
+.ct-ic .ic{width:20px;height:20px}
+.ct-tx strong{font-size:.92rem}.ct-tx span{font-size:.74rem;margin-top:1px}
+.ct-it .cart-rm{width:32px;height:32px}
+.ct-tip{margin:8px 0 0;font-size:.78rem}
+.ct-form{grid-template-columns:1fr 1fr;gap:8px}
+.ct-f{gap:4px}.ct-f span{font-size:.72rem}
+.ct-f input{height:44px;font-size:16px;border-radius:12px}
+.ct-help{margin:6px 0 0;font-size:.74rem;line-height:1.4}
+.ct-steps{margin:10px 0 2px;gap:6px}
+.ct-steps span{grid-template-columns:auto 1fr;justify-items:start;align-items:center;text-align:left;gap:6px;padding:8px 2px 0;font-size:.72rem}
+.ct-steps .ic{width:16px;height:16px}
+.cart-in .cart-acts{padding-top:6px;gap:6px}
+.cart-in .cart-acts .btn{--h:52px}
+.ct-bf{font-size:.74rem}
+.cart-in .cart-clear{padding:2px 6px;font-size:.76rem}
+/* se lo schermo è basso o le voci sono tante, la finestra si compatta da sola */
+.cart-in.t1 .ct-help,.cart-in.t1 .ct-tip{display:none}
+.cart-in.t1 .ct-steps{display:none}
+.cart-in.t2 .ct-th{display:none}
+.cart-in.t2 .ct-it{grid-template-columns:minmax(0,1fr) auto auto}
+.cart-in.t2 .ct-tx span{display:none}
+.cart-in.t2 .ct-list{grid-template-columns:1fr 1fr;gap:4px 12px}
+.cart-in.t3 .ct-f span{display:none}
+.cart-in.t3 .ct-form{grid-template-columns:1fr 1fr 1fr}
+.cart-in.t3 .ct-wide{grid-column:auto}
+.cart-in.t3 .ct-top,.cart-in.t3 .ct-seal{display:none}
+.cart-in.t3 .ct-t{padding-right:56px}
+@media (max-width:600px){.sheet-panel:has(.cart-in){max-height:calc(100svh - 8px)}.ct-top{padding:10px 58px 8px 16px}.ct-logo{height:28px}.ct-band{padding:12px 16px 14px}.ct-body{padding:0 16px calc(12px + env(safe-area-inset-bottom,0px))}.ct-form{grid-template-columns:1fr 1fr}.ct-seal.seal{width:74px;height:74px;margin-top:-37px;right:12px}.ct-seal.seal b{font-size:1.05rem}.ct-seal.seal small{font-size:.66rem}.ct-t{padding-right:80px}}
+
+.ct-sels{display:flex;flex-wrap:wrap;gap:6px}
+.ct-band:has(.ct-seal) .ct-sels{padding-right:96px}
+@media (max-width:600px){.ct-band:has(.ct-seal) .ct-sels{padding-right:80px}}
+.cart-in.t3 .ct-band .ct-sels{padding-right:0}
+.ct-sel{display:inline-flex;padding:3px;border-radius:999px;background:var(--on-cyan)}
+.ct-sel button{all:unset;box-sizing:border-box;cursor:pointer;height:32px;min-width:34px;padding:0 11px;border-radius:999px;display:grid;place-items:center;font:700 .8rem/1 var(--f);color:var(--cyan);transition:background .25s,color .25s}
+.ct-sel button[aria-checked="true"]{background:var(--cyan);color:var(--on-cyan)}
+.ct-sel button:focus-visible{outline:2px solid #fff;outline-offset:1px}
+
+/* titolo hero su tre righe, sottotitolo con l'ultima frase centrata */
+.hero h1{max-width:none}
+.hero h1 .l{display:block}
+.hero .sub-l{display:block;text-align:center;text-wrap:balance}
+.hero .sub{max-width:none}
+/* titoli di sezione non in maiuscolo */
+.h2.h2-plain{text-transform:none;letter-spacing:-.03em;line-height:.95}
+
+/* bollini su telefono: niente sovrapposizioni con i testi */
+@media (max-width:640px){
+  .xp{position:relative}
+  .xp-h.with-seal,.xp-h.with-seal:has(> .seal:not([style*="none"])){position:relative;grid-template-columns:auto minmax(0,1fr) auto;padding-right:14px}
+  .xp-h.with-seal .seal{position:absolute;top:-20px;right:64px;width:70px;height:70px;z-index:2}
+  .xp-h.with-seal .seal b{font-size:.98rem}.xp-h.with-seal .seal small{font-size:.66rem}
+  .xp-h.with-seal .xp-tt{padding-right:72px}
+  .exp-core:has(> .seal:not([style*="none"])) .exp-left .h2{min-height:84px;display:flex;align-items:flex-end;padding-right:96px}
+  .exp-core .seal{width:86px;height:86px;top:14px;right:14px}
+}
+
+/* nomi dei servizi in maiuscolo */
+.card h3,.xp-tt strong,.exp-left .h2{text-transform:uppercase;letter-spacing:-.022em;word-spacing:.08em}
+@media (max-width:640px){.xp-h.with-seal .xp-tt strong{font-size:1.02rem}.xp-h.with-seal .xp-tt{padding-right:78px}}
+
+/* bollini Black Friday -15%: più piccoli e sempre dentro i riquadri */
+.card .seal{width:76px;height:76px;top:14px;right:14px}
+.card .seal small{font-size:.6rem;letter-spacing:.03em}.card .seal b{font-size:1.1rem}
+.has-seal:has(> .seal:not([style*="none"])) h3{padding-right:80px}
+.exp-core .seal{width:84px;height:84px}.exp-core .seal small{font-size:.62rem}.exp-core .seal b{font-size:1.2rem}
+.xp .seal{width:64px;height:64px}.xp .seal small{font-size:.56rem}.xp .seal b{font-size:.92rem}
+@media (max-width:640px){
+  .card .seal{width:66px;height:66px;top:12px;right:12px}
+  .card .seal small{font-size:.54rem}.card .seal b{font-size:.98rem}
+  .has-seal:has(> .seal:not([style*="none"])) h3{padding-right:70px}
+  .exp-core .seal{width:74px;height:74px;top:12px;right:12px}.exp-core .seal small{font-size:.56rem}.exp-core .seal b{font-size:1.05rem}
+  .exp-core:has(> .seal:not([style*="none"])) .exp-left .h2{min-height:72px;padding-right:80px}
+  .xp-h.with-seal .seal{top:50%;right:62px;margin-top:-29px;width:58px;height:58px}
+  .xp-h.with-seal .seal small{font-size:.5rem}.xp-h.with-seal .seal b{font-size:.84rem}
+  .xp-h.with-seal .xp-tt{padding-right:64px}
+  .xp-h.with-seal .xp-tt strong{font-size:.95rem}
+}
 </style>
 </head>
 <body>
+
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></symbol>
   <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20.5 11.7a8.4 8.4 0 0 1-12.2 7.5L3.5 20.5l1.3-4.6a8.4 8.4 0 1 1 15.7-4.2z"/><path d="M9 9.2c.3 2.7 2.4 4.9 5.2 5.4l1-1.2-1.7-.9-.8.7c-1-.4-1.8-1.2-2.2-2.2l.7-.8-.9-1.7z"/></symbol>
@@ -422,7 +631,7 @@ html.locked{overflow:hidden}
   <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></symbol>
   <symbol id="i-tt" viewBox="0 0 24 24"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2.2 4.4 5 4.7"/></symbol>
   <symbol id="i-fb" viewBox="0 0 24 24"><path d="M14.5 21v-7.5h2.6l.4-3h-3V8.7c0-.9.3-1.5 1.6-1.5h1.5V4.5a20 20 0 0 0-2.3-.1c-2.3 0-3.8 1.4-3.8 3.9v2.2H9v3h2.5V21"/></symbol>
-<symbol id="x-seat" viewBox="0 0 24 24"><path d="M8 3.5h5a1.5 1.5 0 0 1 1.5 1.6l-.7 8.4H7.6L6.6 5.2A1.5 1.5 0 0 1 8 3.5z"/><path d="M6.5 13.5h10a1.5 1.5 0 0 1 1.5 1.5v1.5h-12z"/><path d="M8 16.5 7 21M16 16.5l1 4.5"/></symbol><symbol id="x-drops" viewBox="0 0 24 24"><path d="M8 3s-4 4.5-4 7.2a4 4 0 0 0 8 0C12 7.5 8 3 8 3z"/><path d="M16.5 10s-3 3.3-3 5.3a3 3 0 0 0 6 0c0-2-3-5.3-3-5.3z"/></symbol><symbol id="x-roof" viewBox="0 0 24 24"><path d="M3 15l2.4-5.2A3 3 0 0 1 8.1 8h7.8a3 3 0 0 1 2.7 1.8L21 15"/><path d="M3 15h18M7 11.5h10"/><path d="M5 18h14"/></symbol><symbol id="x-paw" viewBox="0 0 24 24"><circle cx="7" cy="9" r="1.8"/><circle cx="11" cy="6" r="1.8"/><circle cx="15.5" cy="7" r="1.8"/><circle cx="18" cy="11" r="1.8"/><path d="M9 14.5c1.2-2.2 4.2-2.6 5.8-.6l1.6 2c1.2 1.6.1 3.8-1.9 3.6l-1.4-.2a3 3 0 0 0-.9 0l-1.6.3c-2 .3-3.2-1.9-2-3.6z"/></symbol><symbol id="x-air" viewBox="0 0 24 24"><path d="M3 8h11a2.5 2.5 0 1 0-2.5-2.5"/><path d="M3 12h15a3 3 0 1 1-3 3"/><path d="M3 16h7"/></symbol><symbol id="x-mat" viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="3"/><path d="M8.5 7.5h7M8.5 11h7M8.5 14.5h7"/></symbol><symbol id="x-engine" viewBox="0 0 24 24"><path d="M4 10h2V8h3V6h6v2h2l2 2v6h-2l-2 2H9l-2-2H4z"/><path d="M2 12v3M21 11v4"/></symbol><symbol id="x-light" viewBox="0 0 24 24"><path d="M10 5c-4 0-6 3-6 7s2 7 6 7c2 0 3-1.5 3-3.5V8.5C13 6.5 12 5 10 5z"/><path d="M16 8h5M16 12h5M16 16h5"/></symbol><symbol id="x-conv" viewBox="0 0 24 24"><path d="M3 15v-2.5l2-.6 3.2-3.6c.4-.5 1-.8 1.6-.8H14"/><path d="M14 8.5c2 0 3 .6 4 2.2l1.4.6c.9.4 1.6 1.2 1.6 2.2V15"/><path d="M3 15h18"/><circle cx="7" cy="16.5" r="1.8"/><circle cx="17" cy="16.5" r="1.8"/></symbol><symbol id="x-rim" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.4"/><path d="M12 3v6.6M12 14.4V21M3 12h6.6M14.4 12H21M5.6 5.6l4.7 4.7M13.7 13.7l4.7 4.7M18.4 5.6l-4.7 4.7M10.3 13.7l-4.7 4.7"/></symbol><symbol id="i-van" viewBox="0 0 24 24"><path d="M2.5 15.5V8a2 2 0 0 1 2-2h9.5l4 4.2 3 .8a1 1 0 0 1 .8 1v3.5a1 1 0 0 1-1 1h-1"/><path d="M14 6v4.2h4"/><path d="M8.6 16.5h6.6"/><circle cx="6.6" cy="16.6" r="1.9"/><circle cx="17.2" cy="16.6" r="1.9"/></symbol><symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7"/></symbol><symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 2.5v5M15 2.5v5M6.5 7.5h11v3a5.5 5.5 0 0 1-11 0zM12 16v5.5"/></symbol><symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5h4v5"/></symbol><symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 7.5h3l1.5-2h7l1.5 2h3a1 1 0 0 1 1 1V18a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8.5a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.4"/></symbol><symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4M8 13.5h2M14 13.5h2M8 17h2"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.2 7.5 9.5 4.3-1.3 7.5-4.9 7.5-9.5V6z"/><path d="m8.8 12 2.2 2.2 4.4-4.4"/></symbol><symbol id="i-tag" viewBox="0 0 24 24"><path d="M3.5 12.5V4.5h8l9 9-8 8z"/><circle cx="8" cy="9" r="1.5"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20.5c1.2-3.6 4.1-5.5 7.5-5.5s6.3 1.9 7.5 5.5"/></symbol><symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4.5"/><path d="M11.2 11.8 20 3M17 6l2.5 2.5M14.5 8.5 17 11"/></symbol><symbol id="i-truck" viewBox="0 0 24 24"><path d="M2.5 5.5h11v10h-11zM13.5 9h4l3 3.5v3h-7"/><circle cx="6.5" cy="17" r="1.8"/><circle cx="17" cy="17" r="1.8"/></symbol><symbol id="i-quiet" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l4 5M20 9.5l-4 5"/></symbol><symbol id="i-plusbox" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><path d="M12 8v8M8 12h8"/></symbol><symbol id="i-pdf" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 11v6M9.5 14.5 12 17l2.5-2.5"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="7.8" r=".6" fill="currentColor"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol></svg>
+<symbol id="x-seat" viewBox="0 0 24 24"><path d="M8 3.5h5a1.5 1.5 0 0 1 1.5 1.6l-.7 8.4H7.6L6.6 5.2A1.5 1.5 0 0 1 8 3.5z"/><path d="M6.5 13.5h10a1.5 1.5 0 0 1 1.5 1.5v1.5h-12z"/><path d="M8 16.5 7 21M16 16.5l1 4.5"/></symbol><symbol id="x-drops" viewBox="0 0 24 24"><path d="M8 3s-4 4.5-4 7.2a4 4 0 0 0 8 0C12 7.5 8 3 8 3z"/><path d="M16.5 10s-3 3.3-3 5.3a3 3 0 0 0 6 0c0-2-3-5.3-3-5.3z"/></symbol><symbol id="x-roof" viewBox="0 0 24 24"><path d="M3 15l2.4-5.2A3 3 0 0 1 8.1 8h7.8a3 3 0 0 1 2.7 1.8L21 15"/><path d="M3 15h18M7 11.5h10"/><path d="M5 18h14"/></symbol><symbol id="x-paw" viewBox="0 0 24 24"><circle cx="7" cy="9" r="1.8"/><circle cx="11" cy="6" r="1.8"/><circle cx="15.5" cy="7" r="1.8"/><circle cx="18" cy="11" r="1.8"/><path d="M9 14.5c1.2-2.2 4.2-2.6 5.8-.6l1.6 2c1.2 1.6.1 3.8-1.9 3.6l-1.4-.2a3 3 0 0 0-.9 0l-1.6.3c-2 .3-3.2-1.9-2-3.6z"/></symbol><symbol id="x-air" viewBox="0 0 24 24"><path d="M3 8h11a2.5 2.5 0 1 0-2.5-2.5"/><path d="M3 12h15a3 3 0 1 1-3 3"/><path d="M3 16h7"/></symbol><symbol id="x-mat" viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="3"/><path d="M8.5 7.5h7M8.5 11h7M8.5 14.5h7"/></symbol><symbol id="x-engine" viewBox="0 0 24 24"><path d="M4 10h2V8h3V6h6v2h2l2 2v6h-2l-2 2H9l-2-2H4z"/><path d="M2 12v3M21 11v4"/></symbol><symbol id="x-light" viewBox="0 0 24 24"><path d="M10 5c-4 0-6 3-6 7s2 7 6 7c2 0 3-1.5 3-3.5V8.5C13 6.5 12 5 10 5z"/><path d="M16 8h5M16 12h5M16 16h5"/></symbol><symbol id="x-conv" viewBox="0 0 24 24"><path d="M3 15v-2.5l2-.6 3.2-3.6c.4-.5 1-.8 1.6-.8H14"/><path d="M14 8.5c2 0 3 .6 4 2.2l1.4.6c.9.4 1.6 1.2 1.6 2.2V15"/><path d="M3 15h18"/><circle cx="7" cy="16.5" r="1.8"/><circle cx="17" cy="16.5" r="1.8"/></symbol><symbol id="x-rim" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.4"/><path d="M12 3v6.6M12 14.4V21M3 12h6.6M14.4 12H21M5.6 5.6l4.7 4.7M13.7 13.7l4.7 4.7M18.4 5.6l-4.7 4.7M10.3 13.7l-4.7 4.7"/></symbol><symbol id="i-van" viewBox="0 0 24 24"><path d="M2.5 15.5V8a2 2 0 0 1 2-2h9.5l4 4.2 3 .8a1 1 0 0 1 .8 1v3.5a1 1 0 0 1-1 1h-1"/><path d="M14 6v4.2h4"/><path d="M8.6 16.5h6.6"/><circle cx="6.6" cy="16.6" r="1.9"/><circle cx="17.2" cy="16.6" r="1.9"/></symbol><symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7"/></symbol><symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 2.5v5M15 2.5v5M6.5 7.5h11v3a5.5 5.5 0 0 1-11 0zM12 16v5.5"/></symbol><symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5h4v5"/></symbol><symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 7.5h3l1.5-2h7l1.5 2h3a1 1 0 0 1 1 1V18a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8.5a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.4"/></symbol><symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4M8 13.5h2M14 13.5h2M8 17h2"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.2 7.5 9.5 4.3-1.3 7.5-4.9 7.5-9.5V6z"/><path d="m8.8 12 2.2 2.2 4.4-4.4"/></symbol><symbol id="i-tag" viewBox="0 0 24 24"><path d="M3.5 12.5V4.5h8l9 9-8 8z"/><circle cx="8" cy="9" r="1.5"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20.5c1.2-3.6 4.1-5.5 7.5-5.5s6.3 1.9 7.5 5.5"/></symbol><symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4.5"/><path d="M11.2 11.8 20 3M17 6l2.5 2.5M14.5 8.5 17 11"/></symbol><symbol id="i-truck" viewBox="0 0 24 24"><path d="M2.5 5.5h11v10h-11zM13.5 9h4l3 3.5v3h-7"/><circle cx="6.5" cy="17" r="1.8"/><circle cx="17" cy="17" r="1.8"/></symbol><symbol id="i-quiet" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l4 5M20 9.5l-4 5"/></symbol><symbol id="i-plusbox" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><path d="M12 8v8M8 12h8"/></symbol><symbol id="i-pdf" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 11v6M9.5 14.5 12 17l2.5-2.5"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="7.8" r=".6" fill="currentColor"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol><symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2.2l2.3 11.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L21 8H6.3"/><circle cx="9.5" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></symbol><symbol id="i-ok" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol></svg>
 
 <button class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Apri il menu"><span></span><span></span><span></span></button>
 <div class="menu" id="menu" aria-hidden="true">
@@ -451,11 +660,11 @@ html.locked{overflow:hidden}
 
 <main id="top" lang="it">
   <section class="hero">
+    <img class="hero-logo" src="logo.png" alt="Cebo Car Detailing" width="900" height="325">
     <div class="hero-bg"><img id="hero-img" src="furgone.jpg" alt="Il furgone Cebo aperto, con l'attrezzatura per il detailing a bordo" width="1400" height="1867" fetchpriority="high"></div>
-    <a class="hero-logo" href="#top" aria-label="Cebo Car Detailing"><img src="logo.png" alt="Cebo Car Detailing" width="900" height="325" fetchpriority="high"></a>
     <div class="wrap">
-      <h1>La cura che la tua auto <em>merita</em>.</h1>
-      <p class="sub">Car detailing a domicilio in Veneto e Lombardia. Il nostro laboratorio arriva da te, ovunque sia la tua auto.</p>
+      <h1><span class="l">La cura che la</span><span class="l">tua auto <em>merita</em>.</span></h1>
+      <p class="sub"><span class="sub-l">Car detailing a domicilio in Veneto e Lombardia.</span><span class="sub-l">Il nostro laboratorio arriva da te,</span><span class="sub-l">ovunque sia la tua auto.</span></p>
       <div class="hero-actions">
         <a class="btn btn-cyan" href="https://wa.me/393807585519" target="_blank" rel="noopener">Scrivici su WhatsApp<i><svg class="ic"><use href="#i-arrow"/></svg></i></a>
         <a class="btn btn-glass" href="#servizi">Scopri i prezzi<i><svg class="ic"><use href="#i-arrow"/></svg></i></a>
@@ -482,13 +691,13 @@ html.locked{overflow:hidden}
     <div class="wrap">
       <div class="svc-head up">
         <div>
-          <h2 class="h2">Il prezzo giusto per la tua auto</h2>
+          <h2 class="h2 h2-plain">Il prezzo giusto per la tua auto</h2>
           <p class="sub">Indica se sei un privato o un autorivenditore e seleziona la taglia del veicolo: trovi subito il costo di ogni servizio.</p>
         </div>
         <div>
           <div class="controls" id="controls">
-            <div class="seg who" role="radiogroup" aria-label="Tipo di cliente"><span class="knob"></span><button role="radio" aria-checked="true" data-w="p">Privato</button><button role="radio" aria-checked="false" data-w="r">Autorivenditore</button></div>
-            <div class="seg sizes" role="radiogroup" aria-label="Taglia dell'auto"><span class="knob"></span><button role="radio" aria-checked="false" data-s="0">S</button><button role="radio" aria-checked="true" data-s="1">M</button><button role="radio" aria-checked="false" data-s="2">L</button><button role="radio" aria-checked="false" data-s="3">XL</button></div>
+            <div class="seg who" role="radiogroup" aria-label="Tipo di cliente"><span class="knob"></span><button role="radio" aria-checked="false" data-w="p">Privato</button><button role="radio" aria-checked="false" data-w="r">Autorivenditore</button></div>
+            <div class="seg sizes" role="radiogroup" aria-label="Taglia dell'auto"><span class="knob"></span><button role="radio" aria-checked="false" data-s="0">S</button><button role="radio" aria-checked="false" data-s="1">M</button><button role="radio" aria-checked="false" data-s="2">L</button><button role="radio" aria-checked="false" data-s="3">XL</button></div>
           </div>
           <p class="size-ex" id="size-ex" aria-live="polite"></p>
         </div>
@@ -545,11 +754,11 @@ html.locked{overflow:hidden}
 
   <section id="extra" style="padding-top:0">
     <div class="wrap">
-      <div class="x-head up"><h2 class="h2">Extra</h2><p class="sub">Da aggiungere a qualsiasi servizio. Prezzi per la taglia <span data-size-name>Medium</span>.</p></div>
+      <div class="x-head up"><h2 class="h2 h2-plain">Extra</h2><p class="sub" id="x-sub">Da aggiungere a qualsiasi servizio. Prezzi per la taglia Medium.</p></div>
       <div class="xpanels">
         <div class="xp up">
           <button class="xp-h with-seal" aria-expanded="false" aria-controls="xp-int"><span class="xp-ic"><svg class="ic"><use href="#i-wheel"/></svg></span><span class="xp-tt"><strong>Abitacolo</strong><small>Sedili, tessuti, odori · 6 trattamenti</small></span><span class="seal bf-only bf-priv" aria-label="Black Friday, sconto del 15%"><small>Black</small><small>Friday</small><b>-15%</b></span><span class="xp-plus" aria-hidden="true"></span></button>
-          <div class="xp-b" id="xp-int" hidden><div class="xp-grid"><div class="xt"><span class="xt-ic"><svg class="ic"><use href="#x-seat"/></svg></span><div class="xt-t"><strong>Sedili in pelle</strong><span>pH neutro e balsamo contro le screpolature</span></div><b class="xt-p num" data-p="10,20,30,40" data-r="10,15,20,30">20€</b></div><div class="xt"><span class="xt-ic"><svg class="ic"><use href="#x-drops"/></svg></span><div class="xt-t"><strong>Sedili in tessuto</strong><span>Iniezione-estrazione dal fondo delle fibre</span></div><b class="xt-p num" data-p="30,40,50,60" data-r="25,30,40,45">40€</b></div><div class="xt"><span class="xt-ic"><svg class="ic"><use href="#x-roof"/></svg></span><div class="xt-t"><strong>Cielo abitacolo</strong><span>Pulizia a bassa umidità del rivestimento</span></div><b class="xt-p num" data-p="10,20,30,40" data-r="10,15,20,30">20€</b></div><div class="xt"><span class="xt-ic"><svg class="ic"><use href="#x-paw"/></svg></span><div class="xt-t"><strong>Peli di animali</strong><span>Rimossi a fondo da moquette e sedili</span></div><b class="xt-p num" data-p="20,30,40,50" data-r="15,20,30,35">30€</b></div><div class="xt"><span class="xt-ic"><svg class="ic"><use href="#x-air"/></svg></span><div class="xt-t"><strong>Trattamento ozono</strong><span>Sanifica abitacolo e condotti, via gli odori</span></div><b class="xt-p num" data-p="50,50,50,50" data-r="35,35,35,35">50€</b></div><div class="xt"><span class="xt-ic"><svg class="ic"><use href="#x-mat"/></svg></span><div class="xt-t"><strong>Tappetini idrorepellenti</strong><span>Protettivo contro acqua e fango</span></div><b class="xt-p num" data-p="50,50,50,50" data-r="35,35,35,35">50€</b></div></div></div>
+          <div class="xp-b" id="xp-int" hidden><p class="xp-note" id="xp-int-note">Si aggiungono a un Interno Base o Premium: scegli prima il servizio.</p><div class="xp-grid"><div class="xt"><span class="xt-ic"><svg class="ic"><use href="#x-seat"/></svg></span><div class="xt-t"><strong>Sedili in pelle</strong><span>pH neutro e balsamo contro le screpolature</span></div><b class="xt-p num" data-p="10,20,30,40" data-r="10,15,20,30">20€</b></div><div class="xt"><span class="xt-ic"><svg class="ic"><use href="#x-drops"/></svg></span><div class="xt-t"><strong>Sedili in tessuto</strong><span>Iniezione-estrazione dal fondo delle fibre</span></div><b class="xt-p num" data-p="30,40,50,60" data-r="25,30,40,45">40€</b></div><div class="xt"><span class="xt-ic"><svg class="ic"><use href="#x-roof"/></svg></span><div class="xt-t"><strong>Cielo abitacolo</strong><span>Pulizia a bassa umidità del rivestimento</span></div><b class="xt-p num" data-p="10,20,30,40" data-r="10,15,20,30">20€</b></div><div class="xt"><span class="xt-ic"><svg class="ic"><use href="#x-paw"/></svg></span><div class="xt-t"><strong>Peli di animali</strong><span>Rimossi a fondo da moquette e sedili</span></div><b class="xt-p num" data-p="20,30,40,50" data-r="15,20,30,35">30€</b></div><div class="xt"><span class="xt-ic"><svg class="ic"><use href="#x-air"/></svg></span><div class="xt-t"><strong>Trattamento ozono</strong><span>Sanifica abitacolo e condotti, via gli odori</span></div><b class="xt-p num" data-p="50,50,50,50" data-r="35,35,35,35">50€</b></div><div class="xt"><span class="xt-ic"><svg class="ic"><use href="#x-mat"/></svg></span><div class="xt-t"><strong>Tappetini idrorepellenti</strong><span>Protettivo contro acqua e fango</span></div><b class="xt-p num" data-p="50,50,50,50" data-r="35,35,35,35">50€</b></div></div></div>
         </div>
         <div class="xp up">
           <button class="xp-h with-seal" aria-expanded="false" aria-controls="xp-ext"><span class="xp-ic"><svg class="ic"><use href="#i-drop"/></svg></span><span class="xp-tt"><strong>Carrozzeria</strong><small>Motore, fari, capote, cerchi · 4 trattamenti</small></span><span class="seal bf-only bf-priv" aria-label="Black Friday, sconto del 15%"><small>Black</small><small>Friday</small><b>-15%</b></span><span class="xp-plus" aria-hidden="true"></span></button>
@@ -627,9 +836,10 @@ html.locked{overflow:hidden}
   </div>
 </div>
 <div class="island" id="island" role="group" aria-label="Cliente e taglia">
-  <div class="seg who" role="radiogroup" aria-label="Tipo di cliente"><span class="knob"></span><button role="radio" aria-checked="true" data-w="p">Privato</button><button role="radio" aria-checked="false" data-w="r">Rivenditore</button></div>
-  <div class="seg sizes" role="radiogroup" aria-label="Taglia dell'auto"><span class="knob"></span><button role="radio" aria-checked="false" data-s="0">S</button><button role="radio" aria-checked="true" data-s="1">M</button><button role="radio" aria-checked="false" data-s="2">L</button><button role="radio" aria-checked="false" data-s="3">XL</button></div>
+  <div class="seg who" role="radiogroup" aria-label="Tipo di cliente"><span class="knob"></span><button role="radio" aria-checked="false" data-w="p">Privato</button><button role="radio" aria-checked="false" data-w="r">Rivenditore</button></div>
+  <div class="seg sizes" role="radiogroup" aria-label="Taglia dell'auto"><span class="knob"></span><button role="radio" aria-checked="false" data-s="0">S</button><button role="radio" aria-checked="false" data-s="1">M</button><button role="radio" aria-checked="false" data-s="2">L</button><button role="radio" aria-checked="false" data-s="3">XL</button></div>
 </div>
+<button type="button" class="cart-fab" id="cart-fab" hidden aria-label="Apri il carrello"><svg class="ic"><use href="#i-cart"/></svg><b class="cart-n num" id="cart-n">0</b></button>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
@@ -641,7 +851,7 @@ html.locked{overflow:hidden}
   var EX=['Small. Microcar: Fiat 500, Panda, Smart, Aygo, Twingo, Hyundai i10, Kia Picanto.','Medium. Berline compatte: VW Golf, Audi A3, Classe A, BMW Serie 1.','Large. Familiari e SUV compatti: Formentor, Audi Q3, Audi A4, BMW X1, X2, X3.','X Large. Grandi SUV, pick-up e van: Ford Ranger, Audi Q8, BMW X5, Mercedes GLE, VW T5.'];
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var hasG=typeof window.gsap!=='undefined';
-  var st={w:'p',s:1}, first=true;
+  var st={w:null,s:null}, first=true;
   // Black Friday: il coupon resta sempre visibile; bollini sui servizi e codice nei messaggi dal 1/11. Tutto resta finché non viene tolto a mano.
   var BF={open:new Date('2026-11-01T00:00:00+01:00'),end:new Date('2026-11-20T23:59:59+01:00'),k:.85};
   // SIMULA: solo nella versione di prova, finge che oggi sia questa data (cambiabile con ?oggi=AAAA-MM-GG). Sul sito vero va messo null.
@@ -652,12 +862,14 @@ html.locked{overflow:hidden}
   if(SIMULA){var sb=document.createElement('div');sb.className='sim';sb.textContent='Prova · oggi è il '+new Date(SIMULA+'T10:00:00+01:00').toLocaleDateString('it-IT',{day:'numeric',month:'long'});document.body.appendChild(sb);}
   document.documentElement.classList.toggle('bf-off',!bfOn);
   function eu(v){v=Math.round(v*100)/100;return (v%1?v.toFixed(2).replace('.',','):String(v))+'€';}
-  try{var sv=JSON.parse(localStorage.getItem('cebo-v4')||'null');if(sv&&/^[0-3]$/.test(String(sv.s))&&(sv.w==='p'||sv.w==='r'))st={w:sv.w,s:+sv.s};}catch(e){}
+  try{localStorage.removeItem('cebo-v4');}catch(e){}
   function $(q,c){return [].slice.call((c||document).querySelectorAll(q));}
 
   function placeKnob(seg){
     var on=seg.querySelector('button[aria-checked="true"]'),k=seg.querySelector('.knob');
-    if(!on||!k)return;
+    if(!k)return;
+    if(!on){k.style.opacity='0';return;}
+    k.style.opacity='';
     k.style.width=on.offsetWidth+'px';
     k.style.transform='translateX('+(on.offsetLeft-4)+'px)';
   }
@@ -668,18 +880,20 @@ html.locked{overflow:hidden}
     gsap.to(o,{v:to,duration:.7,ease:'power3.out',onUpdate:function(){el.textContent=Math.round(o.v)+'€';}});
   }
   function render(){
-    var r=st.w==='r', i=st.s;
+    var r=st.w==='r', i=st.s, none=i===null;
     $('.seg.who button').forEach(function(b){var on=b.dataset.w===st.w;b.setAttribute('aria-checked',on);b.tabIndex=on?0:-1;});
-    $('.seg.sizes button').forEach(function(b){var on=+b.dataset.s===i;b.setAttribute('aria-checked',on);b.tabIndex=on?0:-1;});
+    $('.seg.sizes button').forEach(function(b,k){var on=+b.dataset.s===i;b.setAttribute('aria-checked',on);b.tabIndex=(on||(none&&k===0))?0:-1;});
+    $('.seg.who button').forEach(function(b,k){if(st.w===null)b.tabIndex=k===0?0:-1;});
+    document.documentElement.classList.toggle('no-size',none);
     $('.seg').forEach(placeKnob);
     var disc=bfOn&&!r;
     $('.bf-priv').forEach(function(el){el.style.display=disc?'':'none';});
-    $('[data-p]').forEach(function(el){setNum(el,+((r&&el.dataset.r)?el.dataset.r:el.dataset.p).split(',')[i]);});
-    $('[data-size-name]').forEach(function(el){el.textContent=N[i];});
-    document.getElementById('size-ex').textContent=EX[i];
-    $('[data-ask]').forEach(function(a){a.href=WA+'?text='+encodeURIComponent('Ciao Cebo, vorrei un preventivo per '+a.dataset.ask+', auto taglia '+N[i]+(r?' (sono un autorivenditore)':'')+'.'+(disc?' (Black Friday -15%)':''));});
+    $('[data-p]').forEach(function(el){setNum(el,+((r&&el.dataset.r)?el.dataset.r:el.dataset.p).split(',')[none?0:i]);});
+    $('.price small').forEach(function(sm){sm.innerHTML=none?'a partire da':'taglia <span data-size-name>'+N[i]+'</span>';});
+    var xs=document.getElementById('x-sub');if(xs)xs.textContent=none?'Da aggiungere a qualsiasi servizio. Scegli la taglia per vedere i prezzi esatti.':'Da aggiungere a qualsiasi servizio. Prezzi per la taglia '+N[i]+'.';
+    document.getElementById('size-ex').textContent=none?'Scegli la taglia della tua auto: i prezzi qui sotto partono dalla Small.':EX[i];
+    $('[data-ask]').forEach(function(a){a.href=WA+'?text='+encodeURIComponent('Ciao Cebo, vorrei un preventivo per '+a.dataset.ask+(none?'':', auto taglia '+N[i])+(r?' (sono un autorivenditore)':'')+'.'+(disc?' (Black Friday -15%)':''));});
     first=false;
-    try{localStorage.setItem('cebo-v4',JSON.stringify(st));}catch(e){}
     if(hasG&&window.ScrollTrigger)ScrollTrigger.refresh();
   }
   $('.seg').forEach(function(seg){
@@ -693,7 +907,7 @@ html.locked{overflow:hidden}
   window.addEventListener('resize',function(){$('.seg').forEach(placeKnob);});
   // keep the size-example line the same height for every size (no jumps)
   function exHeight(){var el=document.getElementById('size-ex'),cur=el.textContent,max=0;el.style.minHeight='';
-    EX.forEach(function(t){el.textContent=t;max=Math.max(max,el.getBoundingClientRect().height);});
+    EX.concat(['Scegli la taglia della tua auto: i prezzi qui sotto partono dalla Small.']).forEach(function(t){el.textContent=t;max=Math.max(max,el.getBoundingClientRect().height);});
     el.textContent=cur;el.style.minHeight=Math.ceil(max)+'px';}
   exHeight();window.addEventListener('resize',exHeight);
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(exHeight);
@@ -788,9 +1002,144 @@ html.locked{overflow:hidden}
     gsap.registerPlugin(ScrollTrigger);
   }
 
+  // ===== Carrello: aggiungi servizi ed extra, poi un'unica richiesta su WhatsApp =====
+  var CK='cebo-cart-v1', cart=[], CAT={};
+  try{localStorage.removeItem(CK);}catch(e){}
+  function slug(t){return t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');}
+  function arr(el,k){return (el.dataset[k]||el.dataset.p).split(',').map(Number);}
+  // servizi principali: il pulsante Richiedi diventa Aggiungi
+  $('[data-ask]').forEach(function(a){
+    var card=a.closest('.core'), h=card.querySelector('h3,h2'), pe=a.closest('.buyrow').querySelector('[data-p]');
+    var name=h.textContent.trim(), id='s-'+slug(name);
+    var im=card.querySelector('.media img');
+    CAT[id]={n:name,k:'s',p:arr(pe,'p'),r:arr(pe,'r'),exp:/esperienza/i.test(name),int:/^interno/i.test(name),img:im?im.getAttribute('src'):'foto-pasta-tampone.jpg',ip:im?(im.style.objectPosition||'50% 50%'):'50% 50%',tag:/esperienza/i.test(name)?'Interno + esterno':(/^interno/i.test(name)?'Abitacolo':'Carrozzeria')};
+    var b=document.createElement('button');b.type='button';b.className='ask add';b.dataset.add=id;
+    b.innerHTML='<span>Aggiungi</span><i>'+ico('i-cart')+'</i>';b.setAttribute('aria-pressed','false');
+    a.parentNode.replaceChild(b,a);
+  });
+  // extra: un pulsante + in ogni riga (i cerchi hanno due misure)
+  $('.xt').forEach(function(x){
+    var name=x.querySelector('.xt-t strong').textContent.trim(), pr=x.querySelector('.xt-p'), parts=$('[data-p]',pr), wrap=document.createElement('div');
+    wrap.className='xt-adds';
+    var vars=parts.length>1?[[parts[0],' fino a 19"','fino a 19"'],[parts[1],' dal 20"','dal 20"']]:[[pr,'','']];
+    vars.forEach(function(v){
+      var id='x-'+slug(name+v[1]);
+      var iu=x.querySelector('.xt-ic use');
+      CAT[id]={n:name+(v[2]?' ('+v[2]+')':''),k:'x',z:x.closest('#xp-int')?'int':'ext',p:arr(v[0],'p'),r:arr(v[0],'r'),ic:iu?iu.getAttribute('href').slice(1):'i-plus'};
+      var b=document.createElement('button');b.type='button';b.className='xt-add';b.dataset.add=id;b.setAttribute('aria-pressed','false');
+      b.innerHTML=ico('i-plus')+'<span>'+(v[2]?v[2]:'Aggiungi')+'</span>';b.setAttribute('aria-label','Aggiungi '+CAT[id].n);
+      wrap.appendChild(b);
+    });
+    x.appendChild(wrap);
+  });
+  cart=cart.filter(function(id){return CAT[id];});
+  var fab=document.getElementById('cart-fab'), fabN=document.getElementById('cart-n');
+  function priceOf(id){var c=CAT[id];return (st.w==='r'?c.r:c.p)[st.s===null?0:st.s];}
+  function saveCart(){}
+  function paintCart(){
+    $('[data-add]').forEach(function(b){var on=cart.indexOf(b.dataset.add)>-1;b.classList.toggle('in',on);b.setAttribute('aria-pressed',on);
+      if(b.classList.contains('ask')){b.querySelector('span').textContent=on?'Aggiunto':'Aggiungi';b.querySelector('i').innerHTML=ico(on?'i-ok':'i-cart');}
+      else{b.querySelector('.ic').outerHTML=ico(on?'i-ok':'i-plus');}});
+    var ok=canInt();$('#xp-int .xt-add').forEach(function(b){b.classList.toggle('off',!ok&&!b.classList.contains('in'));});
+    document.getElementById('xp-int-note').hidden=ok;
+    fab.hidden=!cart.length; fabN.textContent=cart.length;
+    if(!sheet.hidden&&sbody.querySelector('.cart-in'))fillCart();
+  }
+  // regole: un solo interno (Base o Premium); extra abitacolo solo con un interno; l'Esperienza Cebo sostituisce tutto
+  function has(f){return cart.some(function(id){return f(CAT[id]);});}
+  function drop(f){var out=cart.filter(function(id){return f(CAT[id]);});cart=cart.filter(function(id){return !f(CAT[id]);});return out;}
+  var hint=document.createElement('div');hint.className='cart-hint';hint.setAttribute('role','status');document.body.appendChild(hint);var hintT;
+  function say(t,ms){hint.textContent=t;hint.classList.add('on');clearTimeout(hintT);hintT=setTimeout(function(){hint.classList.remove('on');},ms||3200);}
+  function canInt(){return has(function(c){return c.int||c.exp;});}
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('[data-add]');if(!b)return;
+    var id=b.dataset.add,c=CAT[id],k=cart.indexOf(id);
+    if(k>-1){
+      cart.splice(k,1);
+      if(c.int||c.exp){if(!canInt()){var gone=drop(function(x){return x.k==='x'&&x.z==='int';});if(gone.length)say('Tolti anche gli extra dell\'abitacolo: servono con un interno.');}}
+    }else{
+      if(c.k==='x'&&c.z==='int'&&!canInt()){say('Prima scegli un pacchetto',1600);return;}
+      if(c.exp){var n=cart.length;cart=[];if(n)say('L\'Esperienza Cebo è il servizio completo: ha sostituito le altre voci. Puoi aggiungere fino a 4 extra inclusi.');}
+      else if(c.k==='s'){
+        if(has(function(x){return x.exp;})){drop(function(x){return x.exp;});say('Tolta l\'Esperienza Cebo: ora scegli i servizi singoli.');if(!canInt()&&!c.int)drop(function(x){return x.k==='x'&&x.z==='int';});}
+        if(c.int){var o=drop(function(x){return x.int;});if(o.length)say('Hai cambiato interno: '+c.n+' al posto di '+CAT[o[0]].n+'.');}
+      }
+      cart.push(id);fab.classList.remove('bump');void fab.offsetWidth;fab.classList.add('bump');
+    }
+    saveCart();paintCart();
+  });
+  function cartCalc(){
+    var hasExp=cart.some(function(id){return CAT[id].exp;}), free=hasExp?4:0, rows=[], tot=0;
+    cart.forEach(function(id){var c=CAT[id],v=priceOf(id),inc=false;if(c.k==='x'&&free>0){inc=true;free--;v=0;}rows.push({id:id,n:c.n,k:c.k,v:v,inc:inc});tot+=v;});
+    var disc=bfOn&&st.w!=='r';
+    return {rows:rows,tot:tot,disc:disc,fin:disc?Math.round(tot*BF.k*100)/100:tot,hasExp:hasExp};
+  }
+  var UK='cebo-cliente-v1', cli={auto:'',nome:'',comune:''};
+  try{localStorage.removeItem(UK);}catch(e){}
+  function saveCli(){}
+  function esc(t){return String(t).replace(/[&<>"]/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m];});}
+  function waCart(){
+    var c=cartCalc(), a=cli.auto.trim(), n=cli.nome.trim(), z=cli.comune.trim();
+    var ex=[];
+    if(a||st.s!==null)ex.push('Auto: '+(a?a+(st.s!==null?' (taglia '+N[st.s]+')':''):'taglia '+N[st.s]));
+    if(st.w==='r')ex.push('Sono un autorivenditore.');
+    if(z)ex.push('Zona: '+z);
+    if(c.disc)ex.push('Promo: Black Friday -15%');
+    var t='Ciao Cebo'+(n?', sono '+n:'')+'. Vorrei un preventivo per:\n'+c.rows.map(function(r){return '• '+r.n+(r.inc?' (incluso nell\'Esperienza)':'');}).join('\n')+(ex.length?'\n\n'+ex.join('\n'):'');
+    return WA+'?text='+encodeURIComponent(t);
+  }
+  function fillCart(){
+    var c=cartCalc();
+    function sel(lbl,key,opts,cur){return '<div class="ct-sel" role="radiogroup" aria-label="'+lbl+'">'+opts.map(function(o){return '<button type="button" role="radio" data-'+key+'="'+o[0]+'" aria-checked="'+(String(cur)===String(o[0]))+'">'+o[1]+'</button>';}).join('')+'</div>';}
+    var who='<div class="ct-sels">'+sel('Tipo di cliente','cw',[['p','Privato'],['r','Autorivenditore']],st.w)+sel('Taglia','cs',[[0,'S'],[1,'M'],[2,'L'],[3,'XL']],st.s)+'</div>';
+    var h='<div class="cart-in">'
+      +'<div class="ct-top"><img class="ct-logo" src="logo.png" alt="Cebo Car Detailing" width="900" height="325"></div>'
+      +'<div class="ct-band"><h2 id="sheet-title" class="ct-t">Il tuo preventivo</h2>'+who
+      +(c.disc?'<span class="seal ct-seal" aria-label="Black Friday, sconto del 15%"><small>Black</small><small>Friday</small><b>-15%</b></span>':'')+'</div>';
+    if(!c.rows.length){h+='<div class="ct-body"><p class="cart-empty">Il carrello è vuoto. Aggiungi servizi ed extra con i pulsanti “Aggiungi”.</p></div></div>';sbody.innerHTML=h;return;}
+    h+='<div class="ct-body"><div class="ct-sec"><h3 class="ct-h">'+ico('i-cart')+'Hai scelto<span class="ct-n num">'+c.rows.length+'</span></h3><ul class="ct-list">'+c.rows.map(function(r){var d=CAT[r.id];
+      var th=d.k==='s'?'<span class="ct-th"><img src="'+d.img+'" alt="" style="object-position:'+d.ip+'"></span>':'<span class="ct-th ct-ic">'+ico(d.ic)+'</span>';
+      return '<li class="ct-it">'+th+'<div class="ct-tx"><strong>'+r.n+'</strong><span>'+(d.k==='s'?'Servizio · '+d.tag:'Extra · '+(d.z==='int'?'abitacolo':'carrozzeria'))+'</span></div>'
+        +(r.inc?'<b class="ct-inc">Incluso</b>':'')+'<button type="button" class="cart-rm" data-rm="'+r.id+'" aria-label="Togli '+r.n+'">'+ico('i-x')+'</button></li>';}).join('')+'</ul>'
+      +(c.hasExp?'<p class="ct-tip">'+ico('i-spark')+'Con l\'Esperienza Cebo fino a 4 extra sono inclusi.</p>':'')+'</div>';
+    h+='<div class="ct-sec"><h3 class="ct-h">'+ico('i-van')+'La tua auto</h3><div class="ct-form">'
+      +'<label class="ct-f ct-wide"><span>Modello</span><input id="ct-auto" name="auto" autocomplete="off" placeholder="Es. VW Golf 8" value="'+esc(cli.auto)+'"></label>'
+      +'<label class="ct-f"><span>Nome</span><input id="ct-nome" name="nome" autocomplete="given-name" placeholder="Il tuo nome" value="'+esc(cli.nome)+'"></label>'
+      +'<label class="ct-f"><span>Comune</span><input id="ct-comune" name="comune" autocomplete="address-level2" placeholder="Es. Sona" value="'+esc(cli.comune)+'"></label>'
+      +'</div><p class="ct-help">Li inseriamo nel messaggio: così ti rispondiamo con il prezzo esatto e la trasferta per la tua zona.</p></div>';
+    h+='<div class="ct-steps"><span>'+ico('i-chat')+'Invia su WhatsApp</span><span>'+ico('i-camera')+'Mandaci 3–4 foto</span><span>'+ico('i-ok')+'Ricevi il prezzo esatto</span></div>';
+    h+='<div class="cart-acts"><a class="btn btn-cyan" id="cart-go" href="'+waCart()+'" target="_blank" rel="noopener">Invia la richiesta su WhatsApp<i>'+ico('i-arrow')+'</i></a>'
+      +(c.disc?'<p class="ct-bf">Sconto Black Friday del 15% applicato nel preventivo.</p>':'')+'<button type="button" class="cart-clear" id="cart-clear">Svuota il carrello</button></div></div></div>';
+    sbody.innerHTML=h;fitCart();
+  }
+  function fitCart(){
+    var ci=sbody.querySelector('.cart-in'), pn=sheet.querySelector('.sheet-panel');if(!ci||!pn)return;
+    ci.classList.remove('t1','t2','t3');
+    ['t1','t2','t3'].some(function(t){if(pn.scrollHeight<=pn.clientHeight+1)return true;ci.classList.add(t);return false;});
+    var t3=ci.classList.contains('t3');$('.ct-f',ci).forEach(function(f){var i=f.querySelector('input');if(!i.dataset.ph)i.dataset.ph=i.placeholder;i.placeholder=t3?f.querySelector('span').textContent:i.dataset.ph;});
+  }
+  window.addEventListener('resize',function(){if(!sheet.hidden)fitCart();});
+  sbody.addEventListener('input',function(e){
+    var k={'ct-auto':'auto','ct-nome':'nome','ct-comune':'comune'}[e.target.id];if(!k)return;
+    cli[k]=e.target.value.slice(0,80);saveCli();var g=document.getElementById('cart-go');if(g)g.href=waCart();
+  });
+  function openCart(){
+    lastBtn=fab;fillCart();sheet.hidden=false;document.documentElement.classList.add('locked');
+    requestAnimationFrame(function(){sheet.classList.add('open');fitCart();sheet.querySelector('.sheet-panel').focus();});
+  }
+  fab.addEventListener('click',openCart);
+  sbody.addEventListener('click',function(e){
+    var r=e.target.closest('[data-rm]');if(r){cart.splice(cart.indexOf(r.dataset.rm),1);saveCart();paintCart();if(!cart.length)closeInfo();return;}
+    if(e.target.closest('#cart-clear')){cart=[];saveCart();paintCart();closeInfo();return;}
+    var cw=e.target.closest('[data-cw]'),cs=e.target.closest('[data-cs]');
+    if(cw||cs){if(cw)st.w=cw.dataset.cw;else st.s=+cs.dataset.cs;render();fillCart();var f=sbody.querySelector(cw?'[data-cw="'+st.w+'"]':'[data-cs="'+st.s+'"]');if(f)f.focus();}
+  });
+  // i prezzi nel carrello seguono privato/rivenditore e taglia
+  $('.seg button').forEach(function(b){b.addEventListener('click',function(){setTimeout(paintCart,0);});});
+  paintCart();
+
 })();
 </script>
 
 
-</body>
-</html>
+</body></html>
