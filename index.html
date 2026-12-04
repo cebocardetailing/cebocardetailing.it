@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Cebo Car Detailing · Car detailing a domicilio</title>
 <meta name="theme-color" content="#040506">
+<link rel="preload" as="image" href="logo-start.webp">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
@@ -118,10 +119,18 @@ section{padding-block:clamp(64px,8vw,112px)}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(120% 80% at 50% 10%,rgba(4,5,6,.15),rgba(4,5,6,.78) 55%,var(--bg) 92%),linear-gradient(180deg,rgba(4,5,6,.55),rgba(4,5,6,0) 30%)}
 .hero .wrap{display:grid;gap:30px;justify-items:center;text-align:center}
 .hero-logo{position:absolute;top:calc(clamp(84px,9vw,120px) + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:clamp(230px,54vw,440px);height:auto;z-index:2;filter:drop-shadow(0 6px 22px rgba(0,0,0,.55))}
+.hero-gs{width:clamp(224px,59vw,462px);height:auto;filter:drop-shadow(0 4px 18px rgba(0,0,0,.45));margin-top:-2%}
+.gs-src{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;left:0;top:0}
+html.no-gs .hero-gs{display:none}html.no-gs .hero-still{display:block}
+.hero-still{display:none}
+
 .hero h1{font-size:clamp(2.6rem,1.2rem + 5.2vw,6.2rem);font-weight:600;letter-spacing:-.04em;line-height:1;max-width:16ch}
 .hero h1 em{font-style:normal;color:var(--cyan)}
 .hero .sub{text-align:center;color:#c6d0d3;max-width:46ch}
 .hero-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.snow{position:absolute;inset:0;z-index:1;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity 1.6s ease}
+.snow.on{opacity:1}
+.hero .wrap{position:relative;z-index:3}
 .hero-meta{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 26px;font-size:.86rem;color:var(--muted)}
 .hero-meta span{display:inline-flex;align-items:center;gap:8px}
 .hero-meta .ic{color:var(--cyan);width:16px;height:16px}
@@ -174,10 +183,14 @@ section{padding-block:clamp(64px,8vw,112px)}
 .b-note p{font-size:.86rem}
 .card{display:flex;flex-direction:column;gap:14px;padding:clamp(22px,2.6vw,34px);height:100%}
 .card .media{position:absolute;inset:0;z-index:0}
-.card .media img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--spring);filter:saturate(.85)}
+.card .media img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--spring),opacity 1.4s ease;filter:saturate(1)}
+.card .media img.rot{position:absolute;inset:0;opacity:0}
+.card .media img.rot.on{opacity:1}
 .bezel:hover .media img{transform:scale(1.05)}
-.card .media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,5,6,.45) 0%,rgba(4,5,6,.78) 40%,rgba(4,5,6,.97) 100%)}
+.card .media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,5,6,.62) 0%,rgba(4,5,6,.5) 38%,rgba(4,5,6,.6) 62%,rgba(4,5,6,.94) 100%)}
 .card > *:not(.media){position:relative;z-index:1}
+.card .media + * ~ h3,.card h3,.card .desc{text-shadow:0 1px 14px rgba(0,0,0,.75),0 0 2px rgba(0,0,0,.5)}
+@media (max-width:700px){.card .media::after{background:linear-gradient(180deg,rgba(4,5,6,.74) 0%,rgba(4,5,6,.62) 45%,rgba(4,5,6,.66) 65%,rgba(4,5,6,.94) 100%)}}
 .card .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
 .chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;font-size:.78rem;font-weight:500;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px var(--hair)}
 .chip.c{background:var(--cyan);color:var(--on-cyan);box-shadow:none;font-weight:600}
@@ -212,6 +225,9 @@ section{padding-block:clamp(64px,8vw,112px)}
 .xp{border-radius:var(--r);background:var(--shell);box-shadow:inset 0 0 0 1px var(--hair);padding:6px}
 .xp-h{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:16px;padding:16px 18px;border-radius:calc(var(--r) - 6px);background:var(--core);box-shadow:inset 0 1px 0 rgba(255,255,255,.06);transition:background .4s var(--spring)}
 .xp-h:hover{background:var(--core-2)}
+.xp-h.has-img{background:linear-gradient(90deg,var(--core) 30%,rgba(10,13,15,.72) 62%,rgba(10,13,15,.35)),var(--img) var(--pos,50% 50%)/cover no-repeat}
+.xp-h.has-img:hover{background:linear-gradient(90deg,var(--core-2) 30%,rgba(10,13,15,.6) 62%,rgba(10,13,15,.25)),var(--img) var(--pos,50% 50%)/cover no-repeat}
+@media (max-width:600px){.xp-h.has-img{background:linear-gradient(90deg,var(--core) 45%,rgba(10,13,15,.7) 78%,rgba(10,13,15,.45)),var(--img) var(--pos,50% 50%)/cover no-repeat}}
 .xp-h:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
 .xp-ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--cyan-soft);color:var(--cyan)}
 .xp-ic .ic{width:22px;height:22px}
@@ -231,6 +247,7 @@ section{padding-block:clamp(64px,8vw,112px)}
 .xt{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:start;padding:14px;border-radius:18px;background:rgba(255,255,255,.03);box-shadow:inset 0 0 0 1px var(--hair)}
 .xt-ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.05);color:var(--cyan)}
 .xt-ic .ic{width:20px;height:20px}
+.xt.has-ph{position:relative;isolation:isolate;overflow:hidden}.xt.has-ph::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:linear-gradient(90deg,rgba(4,5,6,.86) 0%,rgba(4,5,6,.62) 100%),var(--ph) center/cover no-repeat}.xt.has-ph .xt-ic{background:rgba(4,5,6,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .xt-t{min-width:0;padding-top:1px}
 .xt-t strong{display:block;font-size:.95rem;font-weight:600;letter-spacing:-.01em;line-height:1.25}
 .xt-t span{display:block;font-size:.78rem;color:var(--muted);line-height:1.35;margin-top:2px}
@@ -254,7 +271,7 @@ section{padding-block:clamp(64px,8vw,112px)}
 
 /* Esperienza */
 .exp-core{height:auto;position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(26px,4vw,52px);min-height:min(620px,86svh)}
-.exp-bg{position:absolute;inset:0;z-index:-1;background:url(foto-pasta-tampone.jpg) 50% 40%/cover;transition:transform 1.4s var(--spring)}
+.exp-bg{position:absolute;inset:0;z-index:-1;background:url(foto-q8-abitacolo.jpg) 50% 58%/cover;transition:transform 1.4s var(--spring)}
 .exp-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,5,6,.92) 0%,rgba(4,5,6,.72) 55%,rgba(4,5,6,.55) 100%)}
 .exp-card:hover .exp-bg{transform:scale(1.03)}
 .exp-left{display:grid;gap:18px}
@@ -279,6 +296,8 @@ section{padding-block:clamp(64px,8vw,112px)}
 .acc{display:flex;gap:12px;height:380px}
 .slice{position:relative;flex:1;min-width:0;border-radius:var(--r);overflow:hidden;background:var(--core);box-shadow:inset 0 0 0 1px var(--hair);transition:flex .8s var(--spring);cursor:default;outline:none}
 .slice:hover,.slice:focus-within,.slice.on{flex:2.6}
+.rotl{position:absolute;inset:0;background-size:cover;opacity:0;transition:opacity 1.4s ease;pointer-events:none}
+.rotl.on{opacity:1}
 .slice .bgimg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.4;filter:grayscale(.3);transition:opacity .8s var(--spring)}
 .slice:hover .bgimg,.slice.on .bgimg{opacity:.6}
 .slice::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,5,6,.1),rgba(4,5,6,.92) 75%)}
@@ -479,7 +498,8 @@ body{font-weight:600;letter-spacing:-.003em}
 .xp .seal{width:78px;height:78px;gap:1px}.xp .seal small{font-size:.69rem;letter-spacing:.02em}.xp .seal b{font-size:1rem}
 .has-seal:has(> .seal:not([style*="none"])) h3{padding-right:96px}
 @media (max-width:640px){.seal{width:88px;height:88px}.seal small{font-size:.69rem}.seal b{font-size:1.2rem}.exp-core .seal{width:92px;height:92px}.has-seal:has(> .seal:not([style*="none"])) h3{padding-right:86px}}
-html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{padding-bottom:env(safe-area-inset-bottom,0px)}
+.hero{padding-top:calc(120px + env(safe-area-inset-top,0px))}
 [hidden]:not([hidden=until-found i]){display:none!important}
 /* superfici del browser nel colore del brand */
 html{scrollbar-width:none;-ms-overflow-style:none}
@@ -621,9 +641,43 @@ input,textarea{caret-color:var(--cyan)}
   .xp-h.with-seal .xp-tt{padding-right:64px}
   .xp-h.with-seal .xp-tt strong{font-size:.95rem}
 }
+
+/* ===== Mezzi pesanti ===== */
+.seg.cabs{display:none}
+html.is-truck .seg.sizes{display:none}
+html.is-truck .seg.cabs{display:inline-grid}
+#mezzi{display:none}
+html.is-truck #mezzi{display:block}
+html.is-truck #servizi .bento,html.is-truck #extra,html.is-truck #esperienza{display:none}
+.tk-card,.tk-mant,.tk-flotta{background:radial-gradient(120% 80% at 100% 0%,rgba(93,225,230,.10),transparent 60%),var(--core)}
+.tk-top .tk-card{background:radial-gradient(120% 90% at 100% 0%,rgba(93,225,230,.22),transparent 60%),var(--core);box-shadow:inset 0 0 0 1px rgba(93,225,230,.35)}
+.tk-bento .card{min-height:0}
+.tk-bento .card .buyrow{margin-top:auto}
+.tk-xh{margin-top:clamp(40px,5vw,64px)}
+.tk-xgrid{margin-bottom:14px}
+.tk-xgrid .xt.na{opacity:.45}
+.tk-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.tk-row .card{min-height:0}
+.tk-row .buyrow{margin-top:auto}
+.tk-disc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:auto}
+.tk-disc div{padding:14px 12px;border-radius:16px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px var(--hair)}
+.tk-disc b{display:block;font-family:var(--fd);font-weight:900;font-size:clamp(1.3rem,1rem + 1vw,1.8rem);letter-spacing:-.03em;color:var(--cyan);line-height:1}
+.tk-disc span{display:block;margin-top:6px;font-size:.78rem;color:var(--muted)}
+@media (max-width:760px){.tk-row{grid-template-columns:1fr}}
+@media (max-width:640px){.controls .seg.who{display:grid;grid-template-columns:auto auto auto;width:100%}.controls .seg.who button{padding:0 10px;font-size:.84rem;white-space:nowrap}.island .seg button{padding:0 8px;font-size:.8rem}.island{gap:4px}}
+
+/* bordo azzurro e riflesso su tutti i servizi */
+.card ul li::before{content:"\2713";width:auto;height:auto;background:none;color:var(--cyan);font-weight:700;transform:none}
+
+/* Natale: palline e neve su tutta la pagina */
+.snow-bg{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none}
+main{position:relative;z-index:1}
+.incl{display:inline-flex;align-items:center;gap:8px;margin:12px 0 0;padding:7px 12px 7px 10px;border-radius:999px;background:rgba(93,225,230,.12);border:1px solid rgba(93,225,230,.35);color:#e9fbfc;font-size:13px;font-weight:600;line-height:1.2;width:fit-content;position:relative;z-index:1}.incl .ic{width:16px;height:16px;color:var(--cyan);flex:none}
+.pause{display:inline-flex;align-items:center;gap:8px;margin:0 0 10px;padding:7px 12px 7px 10px;border-radius:999px;background:rgba(255,184,77,.16);border:1px solid rgba(255,184,77,.5);color:#ffe2b3;font-size:13px;font-weight:700;line-height:1.2;width:fit-content;position:relative;z-index:1}.pause .ic{width:16px;height:16px;color:#ffb84d;flex:none}.paused .media img{filter:grayscale(.25) brightness(.92)}.paused .buyrow .ask{pointer-events:none;opacity:.5}
 </style>
 </head>
 <body>
+<canvas class="snow-bg" id="snow-bg" aria-hidden="true"></canvas>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></symbol>
@@ -635,22 +689,13 @@ input,textarea{caret-color:var(--cyan)}
   <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></symbol>
   <symbol id="i-tt" viewBox="0 0 24 24"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2.2 4.4 5 4.7"/></symbol>
   <symbol id="i-fb" viewBox="0 0 24 24"><path d="M14.5 21v-7.5h2.6l.4-3h-3V8.7c0-.9.3-1.5 1.6-1.5h1.5V4.5a20 20 0 0 0-2.3-.1c-2.3 0-3.8 1.4-3.8 3.9v2.2H9v3h2.5V21"/></symbol>
-<symbol id="x-seat" viewBox="0 0 24 24"><path d="M8 3.5h5a1.5 1.5 0 0 1 1.5 1.6l-.7 8.4H7.6L6.6 5.2A1.5 1.5 0 0 1 8 3.5z"/><path d="M6.5 13.5h10a1.5 1.5 0 0 1 1.5 1.5v1.5h-12z"/><path d="M8 16.5 7 21M16 16.5l1 4.5"/></symbol><symbol id="x-drops" viewBox="0 0 24 24"><path d="M8 3s-4 4.5-4 7.2a4 4 0 0 0 8 0C12 7.5 8 3 8 3z"/><path d="M16.5 10s-3 3.3-3 5.3a3 3 0 0 0 6 0c0-2-3-5.3-3-5.3z"/></symbol><symbol id="x-roof" viewBox="0 0 24 24"><path d="M3 15l2.4-5.2A3 3 0 0 1 8.1 8h7.8a3 3 0 0 1 2.7 1.8L21 15"/><path d="M3 15h18M7 11.5h10"/><path d="M5 18h14"/></symbol><symbol id="x-paw" viewBox="0 0 24 24"><circle cx="7" cy="9" r="1.8"/><circle cx="11" cy="6" r="1.8"/><circle cx="15.5" cy="7" r="1.8"/><circle cx="18" cy="11" r="1.8"/><path d="M9 14.5c1.2-2.2 4.2-2.6 5.8-.6l1.6 2c1.2 1.6.1 3.8-1.9 3.6l-1.4-.2a3 3 0 0 0-.9 0l-1.6.3c-2 .3-3.2-1.9-2-3.6z"/></symbol><symbol id="x-air" viewBox="0 0 24 24"><path d="M3 8h11a2.5 2.5 0 1 0-2.5-2.5"/><path d="M3 12h15a3 3 0 1 1-3 3"/><path d="M3 16h7"/></symbol><symbol id="x-mat" viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="3"/><path d="M8.5 7.5h7M8.5 11h7M8.5 14.5h7"/></symbol><symbol id="x-engine" viewBox="0 0 24 24"><path d="M4 10h2V8h3V6h6v2h2l2 2v6h-2l-2 2H9l-2-2H4z"/><path d="M2 12v3M21 11v4"/></symbol><symbol id="x-light" viewBox="0 0 24 24"><path d="M10 5c-4 0-6 3-6 7s2 7 6 7c2 0 3-1.5 3-3.5V8.5C13 6.5 12 5 10 5z"/><path d="M16 8h5M16 12h5M16 16h5"/></symbol><symbol id="x-conv" viewBox="0 0 24 24"><path d="M3 15v-2.5l2-.6 3.2-3.6c.4-.5 1-.8 1.6-.8H14"/><path d="M14 8.5c2 0 3 .6 4 2.2l1.4.6c.9.4 1.6 1.2 1.6 2.2V15"/><path d="M3 15h18"/><circle cx="7" cy="16.5" r="1.8"/><circle cx="17" cy="16.5" r="1.8"/></symbol><symbol id="x-rim" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.4"/><path d="M12 3v6.6M12 14.4V21M3 12h6.6M14.4 12H21M5.6 5.6l4.7 4.7M13.7 13.7l4.7 4.7M18.4 5.6l-4.7 4.7M10.3 13.7l-4.7 4.7"/></symbol><symbol id="i-van" viewBox="0 0 24 24"><path d="M2.5 15.5V8a2 2 0 0 1 2-2h9.5l4 4.2 3 .8a1 1 0 0 1 .8 1v3.5a1 1 0 0 1-1 1h-1"/><path d="M14 6v4.2h4"/><path d="M8.6 16.5h6.6"/><circle cx="6.6" cy="16.6" r="1.9"/><circle cx="17.2" cy="16.6" r="1.9"/></symbol><symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7"/></symbol><symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 2.5v5M15 2.5v5M6.5 7.5h11v3a5.5 5.5 0 0 1-11 0zM12 16v5.5"/></symbol><symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5h4v5"/></symbol><symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 7.5h3l1.5-2h7l1.5 2h3a1 1 0 0 1 1 1V18a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8.5a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.4"/></symbol><symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4M8 13.5h2M14 13.5h2M8 17h2"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.2 7.5 9.5 4.3-1.3 7.5-4.9 7.5-9.5V6z"/><path d="m8.8 12 2.2 2.2 4.4-4.4"/></symbol><symbol id="i-tag" viewBox="0 0 24 24"><path d="M3.5 12.5V4.5h8l9 9-8 8z"/><circle cx="8" cy="9" r="1.5"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20.5c1.2-3.6 4.1-5.5 7.5-5.5s6.3 1.9 7.5 5.5"/></symbol><symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4.5"/><path d="M11.2 11.8 20 3M17 6l2.5 2.5M14.5 8.5 17 11"/></symbol><symbol id="i-truck" viewBox="0 0 24 24"><path d="M2.5 5.5h11v10h-11zM13.5 9h4l3 3.5v3h-7"/><circle cx="6.5" cy="17" r="1.8"/><circle cx="17" cy="17" r="1.8"/></symbol><symbol id="i-quiet" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l4 5M20 9.5l-4 5"/></symbol><symbol id="i-plusbox" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><path d="M12 8v8M8 12h8"/></symbol><symbol id="i-pdf" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 11v6M9.5 14.5 12 17l2.5-2.5"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="7.8" r=".6" fill="currentColor"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol><symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2.2l2.3 11.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L21 8H6.3"/><circle cx="9.5" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></symbol><symbol id="i-ok" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol></svg>
+<symbol id="x-bed" viewBox="0 0 24 24"><path d="M3 18.5V7M3 14h18v4.5M21 14v-2.5a2.5 2.5 0 0 0-2.5-2.5H11v5"/><circle cx="7" cy="11.2" r="1.8"/></symbol><symbol id="x-fridge" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M6 10h12M9 6v2M9 13v3"/></symbol><symbol id="x-seat" viewBox="0 0 24 24"><path d="M8 3.5h5a1.5 1.5 0 0 1 1.5 1.6l-.7 8.4H7.6L6.6 5.2A1.5 1.5 0 0 1 8 3.5z"/><path d="M6.5 13.5h10a1.5 1.5 0 0 1 1.5 1.5v1.5h-12z"/><path d="M8 16.5 7 21M16 16.5l1 4.5"/></symbol><symbol id="x-drops" viewBox="0 0 24 24"><path d="M8 3s-4 4.5-4 7.2a4 4 0 0 0 8 0C12 7.5 8 3 8 3z"/><path d="M16.5 10s-3 3.3-3 5.3a3 3 0 0 0 6 0c0-2-3-5.3-3-5.3z"/></symbol><symbol id="x-roof" viewBox="0 0 24 24"><path d="M3 15l2.4-5.2A3 3 0 0 1 8.1 8h7.8a3 3 0 0 1 2.7 1.8L21 15"/><path d="M3 15h18M7 11.5h10"/><path d="M5 18h14"/></symbol><symbol id="x-paw" viewBox="0 0 24 24"><circle cx="7" cy="9" r="1.8"/><circle cx="11" cy="6" r="1.8"/><circle cx="15.5" cy="7" r="1.8"/><circle cx="18" cy="11" r="1.8"/><path d="M9 14.5c1.2-2.2 4.2-2.6 5.8-.6l1.6 2c1.2 1.6.1 3.8-1.9 3.6l-1.4-.2a3 3 0 0 0-.9 0l-1.6.3c-2 .3-3.2-1.9-2-3.6z"/></symbol><symbol id="x-air" viewBox="0 0 24 24"><path d="M3 8h11a2.5 2.5 0 1 0-2.5-2.5"/><path d="M3 12h15a3 3 0 1 1-3 3"/><path d="M3 16h7"/></symbol><symbol id="x-mat" viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="3"/><path d="M8.5 7.5h7M8.5 11h7M8.5 14.5h7"/></symbol><symbol id="x-engine" viewBox="0 0 24 24"><path d="M4 10h2V8h3V6h6v2h2l2 2v6h-2l-2 2H9l-2-2H4z"/><path d="M2 12v3M21 11v4"/></symbol><symbol id="x-light" viewBox="0 0 24 24"><path d="M10 5c-4 0-6 3-6 7s2 7 6 7c2 0 3-1.5 3-3.5V8.5C13 6.5 12 5 10 5z"/><path d="M16 8h5M16 12h5M16 16h5"/></symbol><symbol id="x-conv" viewBox="0 0 24 24"><path d="M3 15v-2.5l2-.6 3.2-3.6c.4-.5 1-.8 1.6-.8H14"/><path d="M14 8.5c2 0 3 .6 4 2.2l1.4.6c.9.4 1.6 1.2 1.6 2.2V15"/><path d="M3 15h18"/><circle cx="7" cy="16.5" r="1.8"/><circle cx="17" cy="16.5" r="1.8"/></symbol><symbol id="x-rim" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.4"/><path d="M12 3v6.6M12 14.4V21M3 12h6.6M14.4 12H21M5.6 5.6l4.7 4.7M13.7 13.7l4.7 4.7M18.4 5.6l-4.7 4.7M10.3 13.7l-4.7 4.7"/></symbol><symbol id="i-van" viewBox="0 0 24 24"><path d="M2.5 15.5V8a2 2 0 0 1 2-2h9.5l4 4.2 3 .8a1 1 0 0 1 .8 1v3.5a1 1 0 0 1-1 1h-1"/><path d="M14 6v4.2h4"/><path d="M8.6 16.5h6.6"/><circle cx="6.6" cy="16.6" r="1.9"/><circle cx="17.2" cy="16.6" r="1.9"/></symbol><symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7"/></symbol><symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 2.5v5M15 2.5v5M6.5 7.5h11v3a5.5 5.5 0 0 1-11 0zM12 16v5.5"/></symbol><symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5h4v5"/></symbol><symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 7.5h3l1.5-2h7l1.5 2h3a1 1 0 0 1 1 1V18a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8.5a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.4"/></symbol><symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4M8 13.5h2M14 13.5h2M8 17h2"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.2 7.5 9.5 4.3-1.3 7.5-4.9 7.5-9.5V6z"/><path d="m8.8 12 2.2 2.2 4.4-4.4"/></symbol><symbol id="i-tag" viewBox="0 0 24 24"><path d="M3.5 12.5V4.5h8l9 9-8 8z"/><circle cx="8" cy="9" r="1.5"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20.5c1.2-3.6 4.1-5.5 7.5-5.5s6.3 1.9 7.5 5.5"/></symbol><symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4.5"/><path d="M11.2 11.8 20 3M17 6l2.5 2.5M14.5 8.5 17 11"/></symbol><symbol id="i-truck" viewBox="0 0 24 24"><path d="M2.5 5.5h11v10h-11zM13.5 9h4l3 3.5v3h-7"/><circle cx="6.5" cy="17" r="1.8"/><circle cx="17" cy="17" r="1.8"/></symbol><symbol id="i-quiet" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l4 5M20 9.5l-4 5"/></symbol><symbol id="i-plusbox" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><path d="M12 8v8M8 12h8"/></symbol><symbol id="i-pdf" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 11v6M9.5 14.5 12 17l2.5-2.5"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="7.8" r=".6" fill="currentColor"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol><symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2.2l2.3 11.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L21 8H6.3"/><circle cx="9.5" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></symbol><symbol id="i-ok" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol></svg>
 
 <button class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Apri il menu"><span></span><span></span><span></span></button>
 <div class="menu" id="menu" aria-hidden="true">
   <div class="m-wrap">
     <img class="m-logo" src="logo.png" alt="Cebo Car Detailing" width="900" height="325">
-    <nav class="m-list" aria-label="Menu"><a class="m-row m-bf" href="#black-friday" style="--i:0"><span class="m-thumb">-15%</span><span class="m-txt"><strong>Black Friday</strong><small>-15% su tutto il listino privati</small></span><span class="m-go"><svg class="ic"><use href="#i-arrow"/></svg></span></a><a class="m-row" href="#servizi" style="--i:0"><span class="m-thumb"><svg class="ic"><use href="#i-tag"/></svg></span><span class="m-txt"><strong>Prezzi</strong><small>Interno e lucidatura, per taglia</small></span><span class="m-go"><svg class="ic"><use href="#i-arrow"/></svg></span></a><a class="m-row" href="#extra" style="--i:1"><span class="m-thumb"><svg class="ic"><use href="#i-plusbox"/></svg></span><span class="m-txt"><strong>Extra</strong><small>Abitacolo e carrozzeria</small></span><span class="m-go"><svg class="ic"><use href="#i-arrow"/></svg></span></a><a class="m-row" href="#esperienza" style="--i:2"><span class="m-thumb"><svg class="ic"><use href="#i-spark"/></svg></span><span class="m-txt"><strong>Esperienza Cebo</strong><small>Il top di gamma, 4 extra inclusi</small></span><span class="m-go"><svg class="ic"><use href="#i-arrow"/></svg></span></a><a class="m-row" href="#servizio" style="--i:3"><span class="m-thumb"><svg class="ic"><use href="#i-van"/></svg></span><span class="m-txt"><strong>Come lavoriamo</strong><small>Domicilio, mantenimento, aziende</small></span><span class="m-go"><svg class="ic"><use href="#i-arrow"/></svg></span></a><a class="m-row" href="#contatti" style="--i:4"><span class="m-thumb"><svg class="ic"><use href="#i-chat"/></svg></span><span class="m-txt"><strong>Contatti</strong><small>Preventivo gratuito su WhatsApp</small></span><span class="m-go"><svg class="ic"><use href="#i-arrow"/></svg></span></a></nav>
-    <div class="m-dl">
-      <span class="m-dl-t">Scarica i listini in PDF</span>
-      <div class="m-dl-row">
-        <a class="m-pdf" href="Cebo_Listino_Privati_2027.pdf" data-pdf="Cebo_Listino_Privati_2027.pdf" target="_blank" rel="noopener" download><span class="m-pdf-ic"><svg class="ic"><use href="#i-pdf"/></svg></span><span><strong>Privati</strong><small>PDF</small></span></a>
-        <a class="m-pdf" href="Cebo_Listino_Rivenditori_2027.pdf" data-pdf="Cebo_Listino_Rivenditori_2027.pdf" target="_blank" rel="noopener" download><span class="m-pdf-ic"><svg class="ic"><use href="#i-pdf"/></svg></span><span><strong>Rivenditori</strong><small>PDF</small></span></a>
-        <a class="m-pdf" href="Cebo_Listino_Trasporti_2027.pdf" data-pdf="Cebo_Listino_Trasporti_2027.pdf" target="_blank" rel="noopener" download><span class="m-pdf-ic"><svg class="ic"><use href="#i-pdf"/></svg></span><span><strong>Trasporti</strong><small>PDF</small></span></a>
-      </div>
-      <p class="m-dl-msg" id="m-dl-msg" aria-live="polite"></p>
-    </div>
+    <nav class="m-list" aria-label="Menu"><a class="m-row" href="#servizi" style="--i:0"><span class="m-thumb"><svg class="ic"><use href="#i-tag"/></svg></span><span class="m-txt"><strong>Prezzi</strong><small>Interno e lucidatura, per taglia</small></span><span class="m-go"><svg class="ic"><use href="#i-arrow"/></svg></span></a><a class="m-row" href="#extra" style="--i:1"><span class="m-thumb"><svg class="ic"><use href="#i-plusbox"/></svg></span><span class="m-txt"><strong>Extra</strong><small>Abitacolo e carrozzeria</small></span><span class="m-go"><svg class="ic"><use href="#i-arrow"/></svg></span></a><a class="m-row" href="#esperienza" style="--i:2"><span class="m-thumb"><svg class="ic"><use href="#i-spark"/></svg></span><span class="m-txt"><strong>Esperienza Cebo</strong><small>Il top di gamma, 4 extra inclusi</small></span><span class="m-go"><svg class="ic"><use href="#i-arrow"/></svg></span></a><a class="m-row" href="#servizio" style="--i:3"><span class="m-thumb"><svg class="ic"><use href="#i-van"/></svg></span><span class="m-txt"><strong>Come lavoriamo</strong><small>Domicilio, mantenimento, aziende</small></span><span class="m-go"><svg class="ic"><use href="#i-arrow"/></svg></span></a><a class="m-row" href="#contatti" style="--i:4"><span class="m-thumb"><svg class="ic"><use href="#i-chat"/></svg></span><span class="m-txt"><strong>Contatti</strong><small>Preventivo gratuito su WhatsApp</small></span><span class="m-go"><svg class="ic"><use href="#i-arrow"/></svg></span></a></nav>
     <div class="m-foot">
       <a class="btn btn-cyan" href="https://wa.me/393807585519" target="_blank" rel="noopener">Scrivici su WhatsApp<i><svg class="ic"><use href="#i-arrow"/></svg></i></a>
       <div class="m-soc">
@@ -664,7 +709,9 @@ input,textarea{caret-color:var(--cyan)}
 
 <main id="top" lang="it">
   <section class="hero">
-    <img class="hero-logo" src="logo.png" alt="Cebo Car Detailing" width="900" height="325">
+    <img class="hero-logo hero-gs hero-xlogo" src="logo-start.webp" alt="Cebo Car Detailing" width="960" height="564" fetchpriority="high">
+    <img class="hero-logo hero-still" src="logo.png" alt="Cebo Car Detailing" width="900" height="325">
+    <canvas class="snow" id="snow" aria-hidden="true"></canvas>
     <div class="hero-bg"><img id="hero-img" src="furgone.jpg" alt="Il furgone Cebo aperto, con l'attrezzatura per il detailing a bordo" width="1400" height="1867" fetchpriority="high"></div>
     <div class="wrap">
       <h1><span class="l">La cura che la</span><span class="l">tua auto <em>merita</em>.</span></h1>
@@ -676,32 +723,17 @@ input,textarea{caret-color:var(--cyan)}
     </div>
   </section>
 
-  <section class="bf" id="black-friday" aria-labelledby="bf-title">
-    <div class="wrap">
-      <div class="bf-coupon up" id="bf-live">
-        <div class="cp-main">
-          <h2 class="bf-t" id="bf-title">Black Friday</h2>
-          <p class="cp-info">Su tutto il listino privati. Interventi dal <b>27&nbsp;novembre al 5&nbsp;dicembre</b>, prenotazioni dal 1°&nbsp;novembre.</p>
-        </div>
-        <div class="cp-stub">
-          <span class="cp-pct">-15%</span>
-          <small>di sconto</small>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section id="servizi" style="padding-top:clamp(56px,6vw,90px)">
     <div class="wrap">
       <div class="svc-head up">
         <div>
-          <h2 class="h2 h2-plain">Il prezzo giusto per la tua auto</h2>
-          <p class="sub">Indica se sei un privato o un autorivenditore e seleziona la taglia del veicolo: trovi subito il costo di ogni servizio.</p>
+          <h2 class="h2 h2-plain" id="svc-h">Il prezzo giusto per la tua auto</h2>
+          <p class="sub" id="svc-sub">Indica se sei un privato, un autorivenditore o un'azienda di trasporto e seleziona la taglia del veicolo: trovi subito il costo di ogni servizio.</p>
         </div>
         <div>
           <div class="controls" id="controls">
-            <div class="seg who" role="radiogroup" aria-label="Tipo di cliente"><span class="knob"></span><button role="radio" aria-checked="false" data-w="p">Privato</button><button role="radio" aria-checked="false" data-w="r">Autorivenditore</button></div>
-            <div class="seg sizes" role="radiogroup" aria-label="Taglia dell'auto"><span class="knob"></span><button role="radio" aria-checked="false" data-s="0">S</button><button role="radio" aria-checked="false" data-s="1">M</button><button role="radio" aria-checked="false" data-s="2">L</button><button role="radio" aria-checked="false" data-s="3">XL</button></div>
+            <div class="seg who" role="radiogroup" aria-label="Tipo di cliente"><span class="knob"></span><button role="radio" aria-checked="false" data-w="p">Privato</button><button role="radio" aria-checked="false" data-w="r">Autorivenditore</button><button role="radio" aria-checked="false" data-w="t">Mezzi pesanti</button></div>
+            <div class="seg sizes" role="radiogroup" aria-label="Taglia dell'auto"><span class="knob"></span><button role="radio" aria-checked="false" data-s="0">S</button><button role="radio" aria-checked="false" data-s="1">M</button><button role="radio" aria-checked="false" data-s="2">L</button><button role="radio" aria-checked="false" data-s="3">XL</button></div><div class="seg cabs" role="radiogroup" aria-label="Tipo di cabina"><span class="knob"></span><button role="radio" aria-checked="false" data-c="0">Corta</button><button role="radio" aria-checked="false" data-c="1">Lunga</button><button role="radio" aria-checked="false" data-c="2">Tetto alto</button></div>
           </div>
           <p class="size-ex" id="size-ex" aria-live="polite"></p>
         </div>
@@ -711,37 +743,40 @@ input,textarea{caret-color:var(--cyan)}
       <div class="bento">
         <article class="bezel b-base up">
           <div class="core card has-seal"><span class="seal bf-only bf-priv" aria-label="Black Friday, sconto del 15%"><small>Black</small><small>Friday</small><b>-15%</b></span>
-            <div class="media"><img src="foto-interno-cruscotto.jpg" alt="Abitacolo di una Fiat 500e pulito, con volante e cruscotto" loading="lazy" style="object-position:50% 40%"></div>
+            <div class="media"><img src="foto-q8-interno.jpg" alt="Sedile anteriore in pelle, plancia e tappetino CEBO di un'Audi SQ8 dopo la pulizia" loading="lazy" style="object-position:50% 62%"></div>
             <div class="top"><span class="chip"><svg class="ic"><use href="#i-wheel"/></svg>Interno</span></div>
             <h3>Interno Base</h3>
             <p class="desc">Aspirazione completa di abitacolo, bagagliaio, sedili e tappetini, poi le superfici principali. Ideale come mantenimento.</p>
             <div class="buyrow">
-              <div class="price"><small>taglia <span data-size-name>Medium</span></small><b class="num" data-p="60,70,80,90" data-r="45,50,60,70">70€</b></div>
+              <div class="price"><small>taglia <span data-size-name>Medium</span></small><b class="num" data-p="70,80,90,100" data-r="50,55,65,75">80€</b></div>
               <a class="ask" data-ask="un Interno Base" href="https://wa.me/393807585519" target="_blank" rel="noopener">Richiedi<i><svg class="ic"><use href="#i-arrow"/></svg></i></a>
             </div>
           </div>
         </article>
         <article class="bezel b-prem up">
           <div class="core card has-seal"><span class="seal bf-only bf-priv" aria-label="Black Friday, sconto del 15%"><small>Black</small><small>Friday</small><b>-15%</b></span>
-            <div class="media"><img src="foto-interno-sedile.jpg" alt="Lavaggio a iniezione-estrazione di un sedile in tessuto" loading="lazy" style="object-position:50% 45%"></div>
+            <div class="media"><img src="foto-amg-volante.jpg" alt="Volante in alcantara di una Mercedes AMG dopo la pulizia profonda, con tappetino CEBO" loading="lazy" style="object-position:50% 48%"></div>
             <div class="top"><span class="chip"><svg class="ic"><use href="#i-spark"/></svg>Interno</span><span class="chip c">Consigliato</span></div>
             <h3>Interno Premium</h3>
             <p class="desc">Pulizia profonda dell'abitacolo, fino ai punti nascosti, lavorata a pennello con prodotti dedicati.</p>
             <ul><li>Bocchette, fessure, cuciture e guide dei sedili</li><li>Protettivo anti-UV su plastiche e cruscotto</li><li>Finitura satinata, contro sbiadimento e invecchiamento</li></ul>
+            <p class="incl"><svg class="ic"><use href="#i-camera"/></svg>Report fotografico prima/dopo incluso</p>
             <div class="buyrow">
-              <div class="price"><small>taglia <span data-size-name>Medium</span></small><b class="num" data-p="90,120,150,180" data-r="70,90,110,130">120€</b></div>
+              <div class="price"><small>taglia <span data-size-name>Medium</span></small><b class="num" data-p="120,150,180,210" data-r="95,110,130,150">150€</b></div>
               <a class="ask" data-ask="un Interno Premium" href="https://wa.me/393807585519" target="_blank" rel="noopener">Richiedi<i><svg class="ic"><use href="#i-arrow"/></svg></i></a>
             </div>
           </div>
         </article>
-        <article class="bezel b-ext up">
+        <article class="bezel b-ext up paused">
           <div class="core card has-seal"><span class="seal bf-only bf-priv" aria-label="Black Friday, sconto del 15%"><small>Black</small><small>Friday</small><b>-15%</b></span>
-            <div class="media"><img src="foto-lucidatura.jpg" alt="Lucidatura a macchina del cofano di una Audi A4 allroad" loading="lazy" style="object-position:50% 50%"></div>
+            <div class="media"><img src="foto-m4-fronte.jpg" alt="BMW M4 nera lucidata a specchio, vista frontale, con la targa Cebo" loading="lazy" style="object-position:50% 60%"></div>
             <div class="top"><span class="chip"><svg class="ic"><use href="#i-drop"/></svg>Esterno</span></div>
+            <p class="pause"><svg class="ic"><use href="#i-cal"/></svg>Servizio sospeso fino a marzo</p>
             <h3>Lucidatura one step</h3>
             <p class="desc">Decontaminazione con clay bar e lucidatura a macchina: via swirl leggeri e opacità, torna la profondità del colore.</p>
+            <p class="incl"><svg class="ic"><use href="#i-camera"/></svg>Report fotografico prima/dopo incluso</p>
             <div class="buyrow">
-              <div class="price"><small>taglia <span data-size-name>Medium</span></small><b class="num" data-p="250,300,350,400" data-r="190,230,270,300">300€</b></div>
+              <div class="price"><small>taglia <span data-size-name>Medium</span></small><b class="num" data-p="270,330,380,430" data-r="205,255,295,320">330€</b></div>
               <a class="ask" data-ask="un Esterno (lucidatura one step)" href="https://wa.me/393807585519" target="_blank" rel="noopener">Richiedi<i><svg class="ic"><use href="#i-arrow"/></svg></i></a>
             </div>
           </div>
@@ -756,17 +791,99 @@ input,textarea{caret-color:var(--cyan)}
     </div>
   </section>
 
+  <section id="mezzi" class="tk" style="padding-top:0" aria-label="Listino mezzi pesanti">
+    <div class="wrap">
+      <div class="bento tk-bento">
+        <article class="bezel b-base up">
+          <div class="core card tk-card">
+            <div class="media"><img src="foto-tk-base.jpg" alt="Volante e cruscotto di un Mercedes Actros dopo la pulizia della cabina" loading="lazy" style="object-position:50% 45%"></div>
+            <div class="top"><span class="chip"><svg class="ic"><use href="#i-truck"/></svg>Cabina</span></div>
+            <h3>Cabina Base</h3>
+            <p class="desc">Pulizia ordinaria della cabina: aspirazione di cabina, sedili, cuccetta e vani, poi cruscotto, volante, comandi, pannelli porta e vetri interni. Tappetini lavati e igienizzati.</p>
+            
+            <div class="buyrow">
+              <div class="price"><small>cabina <span data-cab-name>corta</span></small><b class="num" data-t="190,230,280">190€</b></div>
+              <a class="ask" data-ask="una pulizia Cabina Base" href="https://wa.me/393807585519" target="_blank" rel="noopener">Richiedi<i><svg class="ic"><use href="#i-arrow"/></svg></i></a>
+            </div>
+          </div>
+        </article>
+        <article class="bezel b-prem up">
+          <div class="core card tk-card">
+            <div class="media"><img src="foto-tk-premium.jpg" alt="Sedile in pelle di uno Scania V8 dopo la pulizia profonda" loading="lazy" style="object-position:50% 45%"></div>
+            <div class="top"><span class="chip"><svg class="ic"><use href="#i-spark"/></svg>Cabina</span><span class="chip c">Consigliato</span></div>
+            <h3>Cabina Premium</h3>
+            <p class="desc">Tutto il Base, più la pulizia profonda e l'igienizzazione della cabina.</p>
+            <ul><li>Bocchette, fessure, cuciture e guide dei sedili</li><li>Protettivo anti-UV su plastiche e cruscotto</li><li>Ozono su cabina e condotti del clima</li></ul>
+            <div class="buyrow">
+              <div class="price"><small>cabina <span data-cab-name>corta</span></small><b class="num" data-t="350,430,510">350€</b></div>
+              <a class="ask" data-ask="una pulizia Cabina Premium" href="https://wa.me/393807585519" target="_blank" rel="noopener">Richiedi<i><svg class="ic"><use href="#i-arrow"/></svg></i></a>
+            </div>
+          </div>
+        </article>
+        <article class="bezel b-ext tk-top up">
+          <div class="core card tk-card">
+            <div class="media"><img src="foto-tk-completa.jpg" alt="Cabina con cuccetta di uno Scania rimessa a nuovo" loading="lazy" style="object-position:50% 40%"></div>
+            <div class="top"><span class="chip"><svg class="ic"><use href="#i-shield"/></svg>Top di gamma</span></div>
+            <h3>Cabina Completa</h3>
+            <p class="desc">Il trattamento che rimette a nuovo la cabina: il posto di lavoro e di riposo dei vostri autisti.</p>
+            <ul><li>Tutto il Premium, con lavaggio dei sedili</li><li>Materasso della cuccetta, frigorifero e vani</li><li>Ozono su cabina e condotti del clima</li></ul>
+            <div class="buyrow">
+              <div class="price"><small>cabina <span data-cab-name>corta</span></small><b class="num" data-t="600,720,830">600€</b></div>
+              <a class="ask" data-ask="la Cabina Completa" href="https://wa.me/393807585519" target="_blank" rel="noopener">Richiedi<i><svg class="ic"><use href="#i-arrow"/></svg></i></a>
+            </div>
+          </div>
+        </article>
+        <div class="bezel b-note up">
+          <div class="core note-core"><div class="note-bg" aria-hidden="true" style="background-image:url(foto-tk-flotta.jpg);background-position:50% 56%"></div>
+            <span class="big"><svg class="ic"><use href="#i-home"/></svg></span>
+            <div><h3>Lavoriamo nella vostra sede</h3><p>Ci serve un'area sicura nel piazzale o in un'area di sosta. Siamo autonomi; con una presa elettrica lavoriamo con la massima discrezione acustica.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="x-head up tk-xh"><h2 class="h2 h2-plain">Extra cabina</h2><p class="sub" id="tk-x-sub">Da aggiungere a qualsiasi pacchetto. Prezzi per la cabina corta.</p></div>
+      <div class="xp-grid tk-xgrid up" id="tk-x"><div class="xt has-ph" style="--ph:url(xb-tessuto2.jpg)"><span class="xt-ic"><svg class="ic"><use href="#x-drops"/></svg></span><div class="xt-t"><strong>Sedili in tessuto</strong><span>Iniezione-estrazione dal fondo delle fibre</span></div><b class="xt-p num" data-t="100,100,100">100€</b></div><div class="xt"><span class="xt-ic"><svg class="ic"><use href="#x-bed"/></svg></span><div class="xt-t"><strong>Materasso cuccetta</strong><span>Iniezione-estrazione e igienizzazione</span></div><b class="xt-p num" data-t="-,130,150">-€</b></div><div class="xt has-ph" style="--ph:url(xb-tk-pelle.jpg)"><span class="xt-ic"><svg class="ic"><use href="#x-seat"/></svg></span><div class="xt-t"><strong>Sedili in pelle</strong><span>pH neutro e balsamo contro le screpolature</span></div><b class="xt-p num" data-t="65,65,65">65€</b></div><div class="xt has-ph" style="--ph:url(xb-tk-vani.jpg)"><span class="xt-ic"><svg class="ic"><use href="#x-fridge"/></svg></span><div class="xt-t"><strong>Frigorifero e vani</strong><span>Svuotamento, pulizia e igienizzazione</span></div><b class="xt-p num" data-t="55,55,55">55€</b></div><div class="xt"><span class="xt-ic"><svg class="ic"><use href="#x-air"/></svg></span><div class="xt-t"><strong>Trattamento ozono</strong><span>Sanifica cabina e condotti, via gli odori</span></div><b class="xt-p num" data-t="100,100,100">100€</b></div></div>
+
+      <div class="tk-row">
+        <div class="bezel b-svc up">
+          <div class="core card tk-mant">
+            <div class="media"><img src="foto-tk-mant-card.jpg" alt="Plancia e tappetini di uno Scania dopo la pulizia" loading="lazy" style="object-position:50% 55%"></div>
+            <div class="top"><span class="chip"><svg class="ic"><use href="#i-cal"/></svg>Su appuntamento fisso</span></div>
+            <h3>Mantenimento flotta</h3>
+            <p class="desc">Interventi programmati nella vostra sede: aspirazione completa, igienizzazione di volante, leve, comandi e maniglie, vetri interni, cruscotto e deodorazione. Si attiva dopo una Cabina Completa.</p>
+            <div class="buyrow">
+              <div class="price"><small>cabina <span data-cab-name>corta</span>, a intervento</small><b class="num" data-t="130,155,175">130€</b></div>
+              <a class="ask" data-ask="il Mantenimento flotta" href="https://wa.me/393807585519" target="_blank" rel="noopener">Richiedi<i><svg class="ic"><use href="#i-arrow"/></svg></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="bezel up">
+          <div class="core card tk-flotta">
+            <div class="top"><span class="chip"><svg class="ic"><use href="#i-tag"/></svg>Più mezzi, più risparmio</span></div>
+            <h3>Sconto flotta</h3>
+            <p class="desc">Uno sconto in più su tutto il listino, in base alle cabine che ci affidate nel mese.</p>
+            <div class="tk-disc">
+              <div><b class="num">-10%</b><span>3 cabine al mese</span></div>
+              <div><b class="num">-20%</b><span>6 cabine al mese</span></div>
+              <div><b>Su misura</b><span>oltre 6 cabine</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="extra" style="padding-top:0">
     <div class="wrap">
       <div class="x-head up"><h2 class="h2 h2-plain">Extra</h2><p class="sub" id="x-sub">Da aggiungere a qualsiasi servizio. Prezzi per la taglia Medium.</p></div>
       <div class="xpanels">
         <div class="xp up">
-          <button class="xp-h with-seal" aria-expanded="false" aria-controls="xp-int"><span class="xp-ic"><svg class="ic"><use href="#i-wheel"/></svg></span><span class="xp-tt"><strong>Abitacolo</strong><small>Sedili, tessuti, odori · 6 trattamenti</small></span><span class="seal bf-only bf-priv" aria-label="Black Friday, sconto del 15%"><small>Black</small><small>Friday</small><b>-15%</b></span><span class="xp-plus" aria-hidden="true"></span></button>
-          <div class="xp-b" id="xp-int" hidden><p class="xp-note" id="xp-int-note">Si aggiungono a un Interno Base o Premium: scegli prima il servizio.</p><div class="xp-grid"><div class="xt"><span class="xt-ic"><svg class="ic"><use href="#x-seat"/></svg></span><div class="xt-t"><strong>Sedili in pelle</strong><span>pH neutro e balsamo contro le screpolature</span></div><b class="xt-p num" data-p="10,20,30,40" data-r="10,15,20,30">20€</b></div><div class="xt"><span class="xt-ic"><svg class="ic"><use href="#x-drops"/></svg></span><div class="xt-t"><strong>Sedili in tessuto</strong><span>Iniezione-estrazione dal fondo delle fibre</span></div><b class="xt-p num" data-p="30,40,50,60" data-r="25,30,40,45">40€</b></div><div class="xt"><span class="xt-ic"><svg class="ic"><use href="#x-roof"/></svg></span><div class="xt-t"><strong>Cielo abitacolo</strong><span>Pulizia a bassa umidità del rivestimento</span></div><b class="xt-p num" data-p="10,20,30,40" data-r="10,15,20,30">20€</b></div><div class="xt"><span class="xt-ic"><svg class="ic"><use href="#x-paw"/></svg></span><div class="xt-t"><strong>Peli di animali</strong><span>Rimossi a fondo da moquette e sedili</span></div><b class="xt-p num" data-p="20,30,40,50" data-r="15,20,30,35">30€</b></div><div class="xt"><span class="xt-ic"><svg class="ic"><use href="#x-air"/></svg></span><div class="xt-t"><strong>Trattamento ozono</strong><span>Sanifica abitacolo e condotti, via gli odori</span></div><b class="xt-p num" data-p="50,50,50,50" data-r="35,35,35,35">50€</b></div><div class="xt"><span class="xt-ic"><svg class="ic"><use href="#x-mat"/></svg></span><div class="xt-t"><strong>Tappetini idrorepellenti</strong><span>Protettivo contro acqua e fango</span></div><b class="xt-p num" data-p="50,50,50,50" data-r="35,35,35,35">50€</b></div></div></div>
+          <button class="xp-h with-seal has-img" style="--img:url(foto-extra-pelle.jpg);--pos:50% 56%" aria-expanded="false" aria-controls="xp-int"><span class="xp-ic"><svg class="ic"><use href="#i-wheel"/></svg></span><span class="xp-tt"><strong>Abitacolo</strong><small>Sedili, tessuti, odori · 6 trattamenti</small></span><span class="seal bf-only bf-priv" aria-label="Black Friday, sconto del 15%"><small>Black</small><small>Friday</small><b>-15%</b></span><span class="xp-plus" aria-hidden="true"></span></button>
+          <div class="xp-b" id="xp-int" hidden><p class="xp-note" id="xp-int-note">Si aggiungono a un Interno Base o Premium: scegli prima il servizio.</p><div class="xp-grid"><div class="xt has-ph" style="--ph:url(xb-pelle2.jpg)"><span class="xt-ic"><svg class="ic"><use href="#x-seat"/></svg></span><div class="xt-t"><strong>Sedili in pelle</strong><span>pH neutro e balsamo contro le screpolature</span></div><b class="xt-p num" data-p="20,30,40,50" data-r="15,20,25,35">30€</b></div><div class="xt has-ph" style="--ph:url(xb-tessuto2.jpg)"><span class="xt-ic"><svg class="ic"><use href="#x-drops"/></svg></span><div class="xt-t"><strong>Sedili in tessuto</strong><span>Iniezione-estrazione dal fondo delle fibre</span></div><b class="xt-p num" data-p="40,50,60,70" data-r="30,35,45,50">50€</b></div><div class="xt has-ph" style="--ph:url(xb-cielo.jpg)"><span class="xt-ic"><svg class="ic"><use href="#x-roof"/></svg></span><div class="xt-t"><strong>Cielo abitacolo</strong><span>Pulizia a bassa umidità del rivestimento</span></div><b class="xt-p num" data-p="20,30,40,50" data-r="15,20,25,35">30€</b></div><div class="xt"><span class="xt-ic"><svg class="ic"><use href="#x-paw"/></svg></span><div class="xt-t"><strong>Peli di animali</strong><span>Rimossi a fondo da moquette e sedili</span></div><b class="xt-p num" data-p="20,30,40,50" data-r="15,20,30,35">30€</b></div><div class="xt"><span class="xt-ic"><svg class="ic"><use href="#x-air"/></svg></span><div class="xt-t"><strong>Trattamento ozono</strong><span>Sanifica abitacolo e condotti, via gli odori</span></div><b class="xt-p num" data-p="50,50,50,50" data-r="35,35,35,35">50€</b></div><div class="xt has-ph" style="--ph:url(xb-tappetini2.jpg)"><span class="xt-ic"><svg class="ic"><use href="#x-mat"/></svg></span><div class="xt-t"><strong>Tappetini idrorepellenti</strong><span>Protettivo contro acqua e fango</span></div><b class="xt-p num" data-p="50,50,50,50" data-r="35,35,35,35">50€</b></div></div></div>
         </div>
         <div class="xp up">
-          <button class="xp-h with-seal" aria-expanded="false" aria-controls="xp-ext"><span class="xp-ic"><svg class="ic"><use href="#i-drop"/></svg></span><span class="xp-tt"><strong>Carrozzeria</strong><small>Motore, fari, capote, cerchi · 4 trattamenti</small></span><span class="seal bf-only bf-priv" aria-label="Black Friday, sconto del 15%"><small>Black</small><small>Friday</small><b>-15%</b></span><span class="xp-plus" aria-hidden="true"></span></button>
-          <div class="xp-b" id="xp-ext" hidden><div class="xp-grid"><div class="xt"><span class="xt-ic"><svg class="ic"><use href="#x-engine"/></svg></span><div class="xt-t"><strong>Vano motore</strong><span>A motore freddo, parti elettriche protette</span></div><b class="xt-p num" data-p="40,45,50,55" data-r="30,35,40,45">45€</b></div><div class="xt"><span class="xt-ic"><svg class="ic"><use href="#x-light"/></svg></span><div class="xt-t"><strong>Ripristino fari</strong><span>Carteggiatura, lucidatura e sigillante anti-UV</span></div><b class="xt-p num" data-p="150,150,170,170" data-r="110,110,130,130">150€</b></div><div class="xt"><span class="xt-ic"><svg class="ic"><use href="#x-conv"/></svg></span><div class="xt-t"><strong>Capote</strong><span>Pulizia della tela e impregnante idrorepellente</span></div><b class="xt-p num" data-p="170,170,170,170" data-r="130,130,130,130">170€</b></div><div class="xt"><span class="xt-ic"><svg class="ic"><use href="#x-rim"/></svg></span><div class="xt-t"><strong>Cerchi in ceramica</strong><span>Decontaminazione e coating. Fino a 19" / dal 20"</span></div><b class="xt-p num"><span data-p="80,80,80,80" data-r="60,60,60,60">80€</span>/<span data-p="100,100,100,100" data-r="75,75,75,75">100€</span></b></div></div></div>
+          <button class="xp-h with-seal has-img" style="--img:url(foto-extra-motore.jpg);--pos:50% 40%" aria-expanded="false" aria-controls="xp-ext"><span class="xp-ic"><svg class="ic"><use href="#i-drop"/></svg></span><span class="xp-tt"><strong>Carrozzeria</strong><small>Motore, fari, capote, cerchi · 4 trattamenti</small></span><span class="seal bf-only bf-priv" aria-label="Black Friday, sconto del 15%"><small>Black</small><small>Friday</small><b>-15%</b></span><span class="xp-plus" aria-hidden="true"></span></button>
+          <div class="xp-b" id="xp-ext" hidden><div class="xp-grid"><div class="xt has-ph" style="--ph:url(xb-motore2.jpg)"><span class="xt-ic"><svg class="ic"><use href="#x-engine"/></svg></span><div class="xt-t"><strong>Vano motore</strong><span>A motore freddo, parti elettriche protette</span></div><b class="xt-p num" data-p="50,55,60,65" data-r="35,40,45,50">55€</b></div><div class="xt has-ph" style="--ph:url(xb-fari2.jpg)"><span class="xt-ic"><svg class="ic"><use href="#x-light"/></svg></span><div class="xt-t"><strong>Ripristino fari</strong><span>Carteggiatura, lucidatura e sigillante anti-UV</span></div><b class="xt-p num" data-p="150,150,170,170" data-r="110,110,130,130">150€</b></div><div class="xt has-ph" style="--ph:url(xb-capote.jpg)"><span class="xt-ic"><svg class="ic"><use href="#x-conv"/></svg></span><div class="xt-t"><strong>Capote</strong><span>Pulizia della tela e impregnante idrorepellente</span></div><b class="xt-p num" data-p="170,170,170,170" data-r="130,130,130,130">170€</b></div><div class="xt has-ph" style="--ph:url(xb-cerchi2.jpg)"><span class="xt-ic"><svg class="ic"><use href="#x-rim"/></svg></span><div class="xt-t"><strong>Cerchi protetti con ceramica</strong><span>Decontaminazione e coating. Fino a 19" / dal 20"</span></div><b class="xt-p num"><span data-p="80,80,80,80" data-r="60,60,60,60">80€</span>/<span data-p="100,100,100,100" data-r="75,75,75,75">100€</span></b></div></div></div>
         </div>
       </div>
     </div>
@@ -776,20 +893,21 @@ input,textarea{caret-color:var(--cyan)}
     <div class="wrap">
       <div class="bezel exp-card up">
         <div class="core exp-core"><span class="seal bf-only bf-priv" aria-label="Black Friday, sconto del 15%"><small>Black</small><small>Friday</small><b>-15%</b></span>
-          <div class="exp-bg" role="img" aria-label="Pasta abrasiva applicata sul tampone giallo della lucidatrice"></div>
+          <div class="exp-bg" role="img" aria-label="Abitacolo di un'Audi SQ8 dopo l'Esperienza Cebo, con il furgone Cebo sullo sfondo"></div>
           <div class="exp-left">
             <h2 class="h2">Esperienza Cebo</h2>
-            <p class="reveal" id="reveal">Il nostro top di gamma. Rigeneriamo l'abitacolo, eliminiamo i difetti della carrozzeria e proteggiamo il risultato nel tempo.</p>
+            <p class="reveal" id="reveal">Il nostro top di gamma. Rigeneriamo l'abitacolo, eliminiamo i difetti della carrozzeria e riportiamo la tua auto in condizioni di eccellenza.</p>
           </div>
           <div class="exp-right">
             <div class="plusrow"><span class="plus">+4</span><p>extra inclusi, quelli che servono per riportare la tua auto in condizioni di eccellenza</p></div>
             <div class="trio">
               <div><svg class="ic"><use href="#i-wheel"/></svg><span><strong>Interno</strong>Pulizia tecnica completa, tessuti, pelle e anti-UV</span></div>
               <div><svg class="ic"><use href="#i-spark"/></svg><span><strong>Esterno</strong>Clay bar e lucidatura per l'effetto specchio</span></div>
-              <div><svg class="ic"><use href="#i-drop"/></svg><span><strong>Protezione</strong>Rivestimento nanotecnologico idrofobico</span></div>
+              <div><svg class="ic"><use href="#i-plusbox"/></svg><span><strong>Su misura</strong>I 4 extra li scegliamo sulla tua auto</span></div>
             </div>
+            <p class="incl"><svg class="ic"><use href="#i-camera"/></svg>Report fotografico prima/dopo incluso</p>
             <div class="buyrow">
-              <div class="price"><small>taglia <span data-size-name>Medium</span></small><b class="num" data-p="400,500,600,700" data-r="320,390,460,540">500€</b></div>
+              <div class="price"><small>taglia <span data-size-name>Medium</span></small><b class="num" data-p="450,560,670,780" data-r="360,440,515,600">560€</b></div>
               <a class="ask" data-ask="l'Esperienza Cebo" href="https://wa.me/393807585519" target="_blank" rel="noopener">Richiedi<i><svg class="ic"><use href="#i-arrow"/></svg></i></a>
             </div>
           </div>
@@ -802,10 +920,10 @@ input,textarea{caret-color:var(--cyan)}
     <div class="wrap">
       <h2 class="h2 up come-h" id="servizio">Come lavoriamo</h2>
       <div class="acc up" id="acc">
-        <div class="slice on" tabindex="0"><div class="bgimg" style="background-image:url(furgone.jpg)"></div><button class="info" type="button" data-info="dom" aria-label="Più informazioni: A domicilio" aria-haspopup="dialog"><svg class="ic"><use href="#i-info"/></svg><span>Info</span></button><div class="in"><h3>A domicilio</h3><p>Veneto e Lombardia. Trasferta gratuita fino a 40 km da Verona, poi 1 € per ogni km in più.</p></div></div>
-        <div class="slice" tabindex="0"><div class="bgimg" style="background-image:url(foto-lavoro-domicilio.jpg)"></div><button class="info" type="button" data-info="serve" aria-label="Più informazioni: Cosa ci serve" aria-haspopup="dialog"><svg class="ic"><use href="#i-info"/></svg><span>Info</span></button><div class="in"><h3>Cosa ci serve</h3><p>Solo un'area privata e sicura. Acqua ed energia le portiamo noi; con una presa elettrica lavoriamo in totale silenzio.</p></div></div>
-        <div class="slice" tabindex="0"><div class="bgimg" style="background-image:url(foto-audi-panoramica.jpg)"></div><button class="info" type="button" data-info="mant" aria-label="Più informazioni: Mantenimento" aria-haspopup="dialog"><svg class="ic"><use href="#i-info"/></svg><span>Info</span></button><div class="in"><h3>Mantenimento</h3><p>Un richiamo periodico dopo un Premium, per un'auto sempre da showroom. Prezzo su richiesta.</p></div></div>
-        <div class="slice" tabindex="0"><div class="bgimg" style="background-image:url(foto-lucidatura-showroom.jpg)"></div><button class="info" type="button" data-info="az" aria-label="Più informazioni: Per le aziende" aria-haspopup="dialog"><svg class="ic"><use href="#i-info"/></svg><span>Info</span></button><div class="in"><h3>Per le aziende</h3><p>Listini dedicati a rivenditori, concessionarie e trasporti, con sconti sui volumi mensili.</p></div></div>
+        <div class="slice on" tabindex="0"><div class="bgimg" data-tk="foto-tk-flotta.jpg" data-tkpos="50% 62%" style="background-image:url(foto-dom-golf.jpg);background-position:50% 55%"></div><button class="info" type="button" data-info="dom" aria-label="Più informazioni: A domicilio" aria-haspopup="dialog"><svg class="ic"><use href="#i-info"/></svg><span>Info</span></button><div class="in"><h3>A domicilio</h3><p>Veneto e Lombardia. Trasferta gratuita fino a 40 km da Verona, poi 1 € per ogni km in più.</p></div></div>
+        <div class="slice" tabindex="0"><div class="bgimg" data-tk="foto-tk-serve.jpg" data-tkpos="50% 55%" style="background-image:url(foto-serve-furgone.jpg);background-position:50% 55%"></div><button class="info" type="button" data-info="serve" aria-label="Più informazioni: Cosa ci serve" aria-haspopup="dialog"><svg class="ic"><use href="#i-info"/></svg><span>Info</span></button><div class="in"><h3>Cosa ci serve</h3><p>Solo un'area privata e sicura. Acqua ed energia le portiamo noi; con una presa elettrica lavoriamo in totale silenzio.</p></div></div>
+        <div class="slice" tabindex="0"><div class="bgimg" data-tk="foto-tk-mant.jpg" data-tkpos="50% 50%" style="background-image:url(foto-mantenimento-tesla.jpg);background-position:50% 60%"></div><button class="info" type="button" data-info="mant" aria-label="Più informazioni: Mantenimento" aria-haspopup="dialog"><svg class="ic"><use href="#i-info"/></svg><span>Info</span></button><div class="in"><h3>Mantenimento</h3><p>Un richiamo periodico dopo un Premium, per un'auto sempre da showroom. Prezzo su richiesta.</p></div></div>
+        <div class="slice" tabindex="0"><div class="bgimg" data-tk="foto-tk-aziende.jpg" data-tkpos="50% 50%" style="background-image:url(foto-lucidatura-showroom.jpg)"></div><button class="info" type="button" data-info="az" aria-label="Più informazioni: Per le aziende" aria-haspopup="dialog"><svg class="ic"><use href="#i-info"/></svg><span>Info</span></button><div class="in"><h3>Per le aziende</h3><p>Listini dedicati a rivenditori, concessionarie e trasporti, con sconti sui volumi mensili.</p></div></div>
       </div>
     </div>
   </section>
@@ -840,8 +958,8 @@ input,textarea{caret-color:var(--cyan)}
   </div>
 </div>
 <div class="island" id="island" role="group" aria-label="Cliente e taglia">
-  <div class="seg who" role="radiogroup" aria-label="Tipo di cliente"><span class="knob"></span><button role="radio" aria-checked="false" data-w="p">Privato</button><button role="radio" aria-checked="false" data-w="r">Rivenditore</button></div>
-  <div class="seg sizes" role="radiogroup" aria-label="Taglia dell'auto"><span class="knob"></span><button role="radio" aria-checked="false" data-s="0">S</button><button role="radio" aria-checked="false" data-s="1">M</button><button role="radio" aria-checked="false" data-s="2">L</button><button role="radio" aria-checked="false" data-s="3">XL</button></div>
+  <div class="seg who" role="radiogroup" aria-label="Tipo di cliente"><span class="knob"></span><button role="radio" aria-checked="false" data-w="p">Privato</button><button role="radio" aria-checked="false" data-w="r">Rivenditore</button><button role="radio" aria-checked="false" data-w="t">Camion</button></div>
+  <div class="seg sizes" role="radiogroup" aria-label="Taglia dell'auto"><span class="knob"></span><button role="radio" aria-checked="false" data-s="0">S</button><button role="radio" aria-checked="false" data-s="1">M</button><button role="radio" aria-checked="false" data-s="2">L</button><button role="radio" aria-checked="false" data-s="3">XL</button></div><div class="seg cabs" role="radiogroup" aria-label="Tipo di cabina"><span class="knob"></span><button role="radio" aria-checked="false" data-c="0">Corta</button><button role="radio" aria-checked="false" data-c="1">Lunga</button><button role="radio" aria-checked="false" data-c="2">Alto</button></div>
 </div>
 <button type="button" class="cart-fab" id="cart-fab" hidden aria-label="Apri il carrello"><svg class="ic"><use href="#i-cart"/></svg><b class="cart-n num" id="cart-n">0</b></button>
 
@@ -855,16 +973,75 @@ input,textarea{caret-color:var(--cyan)}
   var EX=['Small. Microcar: Fiat 500, Panda, Smart, Aygo, Twingo, Hyundai i10, Kia Picanto.','Medium. Berline compatte: VW Golf, Audi A3, Classe A, BMW Serie 1.','Large. Familiari e SUV compatti: Formentor, Audi Q3, Audi A4, BMW X1, X2, X3.','X Large. Grandi SUV, pick-up e van: Ford Ranger, Audi Q8, BMW X5, Mercedes GLE, VW T5.'];
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var hasG=typeof window.gsap!=='undefined';
-  var st={w:null,s:null}, first=true;
+  var st={w:null,s:null,c:null}, first=true;
+  var CN=['corta','lunga','tetto alto'];
+  var EXC=['Cabina corta. Senza cuccetta: distribuzione, cantiere e tratte giornaliere.','Cabina lunga. Con cuccetta e tetto standard: lunga percorrenza.','Tetto alto. Cuccetta con tetto rialzato, es. Actros GigaSpace, Iveco AS.'];
   // Black Friday: il coupon resta sempre visibile; bollini sui servizi e codice nei messaggi dal 1/11. Tutto resta finché non viene tolto a mano.
   var BF={open:new Date('2026-11-01T00:00:00+01:00'),end:new Date('2026-11-20T23:59:59+01:00'),k:.85};
   // SIMULA: solo nella versione di prova, finge che oggi sia questa data (cambiabile con ?oggi=AAAA-MM-GG). Sul sito vero va messo null.
   var SIMULA=null;
   var qd=/[?&]oggi=(\d{4}-\d{2}-\d{2})/.exec(location.search); if(qd)SIMULA=qd[1];
   var bfForce=/[?&]bf=([01])/.exec(location.search);
-  var nowT=SIMULA?new Date(SIMULA+'T10:00:00+01:00').getTime():Date.now(), bfOn=bfForce?bfForce[1]==='1':nowT>=BF.open.getTime();
+  var nowT=SIMULA?new Date(SIMULA+'T10:00:00+01:00').getTime():Date.now(), bfOn=false; // Black Friday 2026 concluso
   if(SIMULA){var sb=document.createElement('div');sb.className='sim';sb.textContent='Prova · oggi è il '+new Date(SIMULA+'T10:00:00+01:00').toLocaleDateString('it-IT',{day:'numeric',month:'long'});document.body.appendChild(sb);}
   document.documentElement.classList.toggle('bf-off',!bfOn);
+  (function(){
+    var c=document.getElementById('snow-bg'); if(!c||!c.getContext||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    var x=c.getContext('2d'),W=0,H=0,fl=[],run=false,raf=0,last=0;
+    var spr=document.createElement('canvas');spr.width=spr.height=32;var sc=spr.getContext('2d'),g=sc.createRadialGradient(16,16,0,16,16,16);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.35,'rgba(255,255,255,.85)');g.addColorStop(1,'rgba(255,255,255,0)');sc.fillStyle=g;sc.fillRect(0,0,32,32);
+    function mk(any){var d=Math.pow(Math.random(),2.2);return {x:Math.random()*W,y:any?Math.random()*H:-6,r:.6+d*2,v:.25+d*.9,a:.25+d*.45,p:Math.random()*6.28,s:.004+Math.random()*.01,w:.15+d*.35};}
+    function size(){var dpr=Math.min(window.devicePixelRatio||1,2);W=window.innerWidth;H=window.innerHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);var n=Math.round(Math.min(220,Math.max(70,W*H/5000)));while(fl.length<n)fl.push(mk(true));fl.length=n;}
+    function draw(t){var dt=last?Math.min(t-last,50)/16.7:1;last=t;x.clearRect(0,0,W,H);
+      for(var i=0;i<fl.length;i++){var f=fl[i];f.y+=f.v*dt;f.p+=f.s*dt;f.x+=f.w*.25*dt;var px=f.x+Math.sin(f.p)*6*f.r;
+        if(f.y>H+6||f.x>W+20){fl[i]=mk(false);continue;}var s=f.r*2.6;x.globalAlpha=f.a;x.drawImage(spr,px-s/2,f.y-s/2,s,s);}
+      raf=requestAnimationFrame(draw);}
+    function go(){var on=!document.hidden;if(on&&!run){run=true;last=0;raf=requestAnimationFrame(draw);}else if(!on&&run){run=false;cancelAnimationFrame(raf);}}
+    size();window.addEventListener('resize',size);document.addEventListener('visibilitychange',go);go();
+  })();
+
+  (function(){
+    var c=document.getElementById('snow'); if(!c||!c.getContext||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    var x=c.getContext('2d'), hero=c.parentNode, W=0,H=0,dpr=1, fl=[], run=false, vis=true, raf=0, last=0;
+    var spr=document.createElement('canvas');spr.width=spr.height=32;var sc=spr.getContext('2d'),g=sc.createRadialGradient(16,16,0,16,16,16);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.35,'rgba(255,255,255,.85)');g.addColorStop(1,'rgba(255,255,255,0)');sc.fillStyle=g;sc.fillRect(0,0,32,32);
+    function mk(any){var d=Math.pow(Math.random(),2.2);return {x:Math.random()*W,y:any?Math.random()*H:-6,r:.6+d*2.2,v:.25+d*1.0,a:.35+d*.5,p:Math.random()*6.28,s:.004+Math.random()*.01,w:.15+d*.35};}
+    function size(){dpr=Math.min(window.devicePixelRatio||1,2);W=hero.clientWidth;H=hero.clientHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);
+      var n=Math.round(Math.min(320,Math.max(120,W*H/3200)));while(fl.length<n)fl.push(mk(true));fl.length=n;}
+    function draw(t){var dt=last?Math.min(t-last,50)/16.7:1;last=t;x.clearRect(0,0,W,H);
+      for(var i=0;i<fl.length;i++){var f=fl[i];f.y+=f.v*dt;f.p+=f.s*dt;f.x+=f.w*.25*dt;var px=f.x+Math.sin(f.p)*6*f.r;
+        if(f.y>H+6||f.x>W+20){fl[i]=mk(false);continue;}
+        var s=f.r*2.6;x.globalAlpha=f.a;x.drawImage(spr,px-s/2,f.y-s/2,s,s);}
+      raf=requestAnimationFrame(draw);}
+    function go(){var on=vis&&!document.hidden;if(on&&!run){run=true;last=0;raf=requestAnimationFrame(draw);}else if(!on&&run){run=false;cancelAnimationFrame(raf);}}
+    size();c.classList.add('on');window.addEventListener('resize',size);document.addEventListener('visibilitychange',go);
+    if('IntersectionObserver' in window)new IntersectionObserver(function(e){vis=e[0].isIntersecting;go();}).observe(hero);
+    go();
+  })();
+
+  // Foto dei servizi che si alternano ogni 5 secondi (ferme se il telefono chiede meno animazioni)
+  (function(){
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    var sets=[].slice.call(document.querySelectorAll('.card .media')).filter(function(m){return m.querySelector('img.rot');});
+    sets.forEach(function(m,k){
+      var rots=[].slice.call(m.querySelectorAll('img.rot')), i=0, vis=true;
+      rots.forEach(function(r){r.loading='eager';});
+      if('IntersectionObserver' in window)new IntersectionObserver(function(e){vis=e[0].isIntersecting;}).observe(m);
+      setTimeout(function(){setInterval(function(){
+        if(!vis||document.hidden)return;
+        i=(i+1)%(rots.length+1);
+        rots.forEach(function(r,j){r.classList.toggle('on',j===i-1);});
+      },5000);},k*1600);
+    });
+    [].slice.call(document.querySelectorAll('[data-rot]')).forEach(function(el,k){
+      var ls=el.getAttribute('data-rot').split('|').map(function(s){var a=s.split('@'),d=document.createElement('i');d.className='rotl';d.style.backgroundImage='url('+a[0]+')';d.style.backgroundPosition=a[1]||'50% 50%';el.appendChild(d);return d;});
+      var i=0, vis=true;
+      if('IntersectionObserver' in window)new IntersectionObserver(function(e){vis=e[0].isIntersecting;}).observe(el);
+      setTimeout(function(){setInterval(function(){
+        if(!vis||document.hidden)return;
+        i=(i+1)%(ls.length+1);
+        ls.forEach(function(l,j){l.classList.toggle('on',j===i-1);});
+      },5000);},800+k*1300);
+    });
+  })();
   function eu(v){v=Math.round(v*100)/100;return (v%1?v.toFixed(2).replace('.',','):String(v))+'€';}
   try{localStorage.removeItem('cebo-v4');}catch(e){}
   function $(q,c){return [].slice.call((c||document).querySelectorAll(q));}
@@ -884,26 +1061,34 @@ input,textarea{caret-color:var(--cyan)}
     gsap.to(o,{v:to,duration:.7,ease:'power3.out',onUpdate:function(){el.textContent=Math.round(o.v)+'€';}});
   }
   function render(){
-    var r=st.w==='r', i=st.s, none=i===null;
+    var r=st.w==='r', t=st.w==='t', i=st.s, none=i===null, ci=st.c, cnone=ci===null;
+    document.documentElement.classList.toggle('is-truck',t);swapTk(t);
+    $('.seg.cabs button').forEach(function(b,k){var on=+b.dataset.c===ci;b.setAttribute('aria-checked',on);b.tabIndex=(on||(cnone&&k===0))?0:-1;});
+    $('[data-t]').forEach(function(el){var v=+el.dataset.t.split(',')[cnone?0:ci];var x=el.closest('.xt');if(x)x.classList.toggle('na',isNaN(v));if(isNaN(v)){el.textContent='solo con cuccetta';return;}if(/€$/.test(el.textContent)||el.textContent==='solo con cuccetta'){if(el.textContent==='solo con cuccetta')el.textContent=v+'€';setNum(el,v);}});
+    $('[data-cab-name]').forEach(function(sp){sp.textContent=cnone?'corta':CN[ci];});
+    $('#mezzi .price small').forEach(function(sm){if(cnone)sm.innerHTML='a partire da';else if(!sm.querySelector('[data-cab-name]'))sm.innerHTML='cabina <span data-cab-name>'+CN[ci]+'</span>'+(sm.closest('.tk-mant')?', a intervento':'');});
+    var tks=document.getElementById('tk-x-sub');if(tks)tks.textContent=cnone?'Da aggiungere a qualsiasi pacchetto. Scegli la cabina per vedere i prezzi esatti.':'Da aggiungere a qualsiasi pacchetto. Prezzi per la cabina '+CN[ci]+'.';
+    document.getElementById('svc-h').textContent=t?'Il prezzo giusto per la tua cabina':'Il prezzo giusto per la tua auto';
     $('.seg.who button').forEach(function(b){var on=b.dataset.w===st.w;b.setAttribute('aria-checked',on);b.tabIndex=on?0:-1;});
     $('.seg.sizes button').forEach(function(b,k){var on=+b.dataset.s===i;b.setAttribute('aria-checked',on);b.tabIndex=(on||(none&&k===0))?0:-1;});
     $('.seg.who button').forEach(function(b,k){if(st.w===null)b.tabIndex=k===0?0:-1;});
     document.documentElement.classList.toggle('no-size',none);
     $('.seg').forEach(placeKnob);
-    var disc=bfOn&&!r;
+    var disc=bfOn&&!r&&!t;
     $('.bf-priv').forEach(function(el){el.style.display=disc?'':'none';});
     $('[data-p]').forEach(function(el){setNum(el,+((r&&el.dataset.r)?el.dataset.r:el.dataset.p).split(',')[none?0:i]);});
-    $('.price small').forEach(function(sm){sm.innerHTML=none?'a partire da':'taglia <span data-size-name>'+N[i]+'</span>';});
+    $('.price small').forEach(function(sm){if(sm.closest('#mezzi'))return;sm.innerHTML=none?'a partire da':'taglia <span data-size-name>'+N[i]+'</span>';});
     var xs=document.getElementById('x-sub');if(xs)xs.textContent=none?'Da aggiungere a qualsiasi servizio. Scegli la taglia per vedere i prezzi esatti.':'Da aggiungere a qualsiasi servizio. Prezzi per la taglia '+N[i]+'.';
-    document.getElementById('size-ex').textContent=none?'Scegli la taglia della tua auto: i prezzi qui sotto partono dalla Small.':EX[i];
+    document.getElementById('size-ex').textContent=t?(cnone?'Scegli il tipo di cabina: i prezzi qui sotto partono dalla cabina corta.':EXC[ci]):(none?'Scegli la taglia della tua auto: i prezzi qui sotto partono dalla Small.':EX[i]);
     $('[data-ask]').forEach(function(a){a.href=WA+'?text='+encodeURIComponent('Ciao Cebo, vorrei un preventivo per '+a.dataset.ask+(none?'':', auto taglia '+N[i])+(r?' (sono un autorivenditore)':'')+'.'+(disc?' (Black Friday -15%)':''));});
     first=false;
+    if(typeof ctrlEl!=='undefined'&&ctrlEl){shown=null;syncIsland();}
     if(hasG&&window.ScrollTrigger)ScrollTrigger.refresh();
   }
   $('.seg').forEach(function(seg){
     var list=$('button',seg), isW=seg.classList.contains('who');
     list.forEach(function(b,k){
-      b.addEventListener('click',function(){if(isW)st.w=b.dataset.w;else st.s=+b.dataset.s;render();});
+      b.addEventListener('click',function(){if(isW)st.w=b.dataset.w;else if(seg.classList.contains('cabs'))st.c=+b.dataset.c;else st.s=+b.dataset.s;render();});
       b.addEventListener('keydown',function(e){var d=(e.key==='ArrowRight'||e.key==='ArrowDown')?1:(e.key==='ArrowLeft'||e.key==='ArrowUp')?-1:0;if(!d)return;e.preventDefault();var n=list[(k+d+list.length)%list.length];n.click();n.focus();});
     });
   });
@@ -911,7 +1096,7 @@ input,textarea{caret-color:var(--cyan)}
   window.addEventListener('resize',function(){$('.seg').forEach(placeKnob);});
   // keep the size-example line the same height for every size (no jumps)
   function exHeight(){var el=document.getElementById('size-ex'),cur=el.textContent,max=0;el.style.minHeight='';
-    EX.concat(['Scegli la taglia della tua auto: i prezzi qui sotto partono dalla Small.']).forEach(function(t){el.textContent=t;max=Math.max(max,el.getBoundingClientRect().height);});
+    EX.concat(EXC,['Scegli la taglia della tua auto: i prezzi qui sotto partono dalla Small.','Scegli il tipo di cabina: i prezzi qui sotto partono dalla cabina corta.']).forEach(function(t){el.textContent=t;max=Math.max(max,el.getBoundingClientRect().height);});
     el.textContent=cur;el.style.minHeight=Math.ceil(max)+'px';}
   exHeight();window.addEventListener('resize',exHeight);
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(exHeight);
@@ -933,7 +1118,7 @@ input,textarea{caret-color:var(--cyan)}
   var ctrlEl=document.getElementById('controls'), shown=null, tick=false;
   function syncIsland(){
     tick=false;
-    var expEl=document.querySelector('.exp-card');
+    var expEl=st.w==='t'?document.getElementById('mezzi'):document.querySelector('.exp-card');
     var past=ctrlEl.getBoundingClientRect().bottom<0 && expEl.getBoundingClientRect().bottom>innerHeight*0.35;
     if(past===shown)return; shown=past;
     island.classList.toggle('show',past);
@@ -946,11 +1131,15 @@ input,textarea{caret-color:var(--cyan)}
 
 
   // Info sheets
-  var INFO={"dom": {"t": "A domicilio", "ic": "i-pin", "img": "furgone.jpg", "pos": "50% 60%", "lead": "Il detailing arriva dove si trova la tua auto: a casa, in ufficio o in azienda.", "f": [["i-route", "Zona servita", "Veneto e Lombardia, con base a Verona."], ["i-tag", "Trasferta", "Gratuita fino a 40 km da Verona. Oltre, 1 € per ogni km in più."], ["i-van", "Laboratorio mobile", "Macchinari, prodotti professionali, acqua ed energia sono a bordo del furgone."], ["i-chat", "Prenotazione", "Mandaci 3-4 foto su WhatsApp: confermiamo prezzo, giorno e orario."]]}, "serve": {"t": "Cosa ci serve", "ic": "i-plug", "img": "foto-lavoro-domicilio.jpg", "pos": "50% 45%", "lead": "Ci serve solo lo spazio per lavorare in sicurezza. Al resto pensiamo noi.", "f": [["i-home", "Area di lavoro", "Un'area privata e sicura: cortile, box, giardino pavimentato o spazio aziendale."], ["i-plug", "Acqua ed energia", "Siamo autonomi. Con una presa elettrica a disposizione lavoriamo in totale silenzio, ideale in condominio."], ["i-drop", "Prima della lucidatura", "L'auto va lavata nei 5 giorni precedenti, così la decontaminazione rende al meglio."], ["i-camera", "Per il preventivo", "Bastano 3-4 foto: interni, carrozzeria e i punti che ti stanno più a cuore."]]}, "mant": {"t": "Mantenimento", "ic": "i-cal", "img": "foto-audi-panoramica.jpg", "pos": "50% 70%", "lead": "Il programma per conservare nel tempo i risultati dei nostri trattamenti.", "f": [["i-user", "Per chi", "Per chi ha già fatto almeno un servizio Premium."], ["i-cal", "Quando", "Un appuntamento ciclico, entro 30-40 giorni dall'ultimo intervento."], ["i-spark", "Cosa facciamo", "Rinnoviamo la lucentezza, rinfreschiamo i protettivi e preveniamo lo sporco stradale."], ["i-tag", "Prezzo", "Su richiesta, in base all'auto e alla frequenza."]]}, "az": {"t": "Per le aziende", "ic": "i-key", "img": "foto-lucidatura-showroom.jpg", "pos": "50% 55%", "lead": "Listini riservati con prezzi dedicati e sconti sui veicoli affidati nel mese. Gli sconti valgono su tutto il listino dedicato.", "g": [["i-key", "Rivenditori e concessionarie", "Preparazione alla vendita nel vostro piazzale o showroom: vetture pronte per foto, esposizione e consegna.", [["-10%", "6 vetture al mese"], ["-20%", "10 vetture al mese"], ["Su misura", "oltre le 10 vetture"]]], ["i-truck", "Aziende di trasporto", "Pulizia e igienizzazione delle cabine nella vostra sede: cabina corta, cabina lunga e tetto alto. Mantenimento flotta su appuntamento fisso.", [["-10%", "3 cabine al mese"], ["-20%", "6 cabine al mese"], ["Su misura", "oltre le 6 cabine"]]]]}};
+  var TKI={"dom":["foto-tk-flotta.jpg","50% 62%"],"serve":["foto-tk-serve.jpg","50% 55%"],"mant":["foto-tk-mant.jpg","50% 50%"],"az":["foto-tk-aziende.jpg","50% 50%"]};
+  function swapTk(on){[].slice.call(document.querySelectorAll('.bgimg[data-tk]')).forEach(function(b){
+    if(!b.dataset.car){b.dataset.car=b.style.backgroundImage;b.dataset.carpos=b.style.backgroundPosition||'';}
+    b.style.backgroundImage=on?'url('+b.dataset.tk+')':b.dataset.car;b.style.backgroundPosition=on?b.dataset.tkpos:b.dataset.carpos;});}
+  var INFO={"dom": {"t": "A domicilio", "ic": "i-pin", "img": "foto-dom-golf.jpg", "pos": "50% 55%", "lead": "Il detailing arriva dove si trova la tua auto: a casa, in ufficio o in azienda.", "f": [["i-route", "Zona servita", "Veneto e Lombardia, con base a Verona."], ["i-tag", "Trasferta", "Gratuita fino a 40 km da Verona. Oltre, 1 € per ogni km in più."], ["i-van", "Laboratorio mobile", "Macchinari, prodotti professionali, acqua ed energia sono a bordo del furgone."], ["i-chat", "Prenotazione", "Mandaci 3-4 foto su WhatsApp: confermiamo prezzo, giorno e orario."]]}, "serve": {"t": "Cosa ci serve", "ic": "i-plug", "img": "foto-serve-furgone.jpg", "pos": "50% 55%", "lead": "Ci serve solo lo spazio per lavorare in sicurezza. Al resto pensiamo noi.", "f": [["i-home", "Area di lavoro", "Un'area privata e sicura: cortile, box, giardino pavimentato o spazio aziendale."], ["i-plug", "Acqua ed energia", "Siamo autonomi. Con una presa elettrica a disposizione lavoriamo in totale silenzio, ideale in condominio."], ["i-drop", "Prima della lucidatura", "L'auto va lavata nei 5 giorni precedenti, così la decontaminazione rende al meglio."], ["i-camera", "Per il preventivo", "Bastano 3-4 foto: interni, carrozzeria e i punti che ti stanno più a cuore."]]}, "mant": {"t": "Mantenimento", "ic": "i-cal", "img": "foto-mantenimento-tesla.jpg", "pos": "50% 70%", "lead": "Il programma per conservare nel tempo i risultati dei nostri trattamenti.", "f": [["i-user", "Per chi", "Per chi ha già fatto almeno un servizio Premium."], ["i-cal", "Quando", "Un appuntamento ciclico, entro 30-40 giorni dall'ultimo intervento."], ["i-spark", "Cosa facciamo", "Rinnoviamo la lucentezza, rinfreschiamo i protettivi e preveniamo lo sporco stradale."], ["i-tag", "Prezzo", "Su richiesta, in base all'auto e alla frequenza."]]}, "az": {"t": "Per le aziende", "ic": "i-key", "img": "foto-lucidatura-showroom.jpg", "pos": "50% 55%", "lead": "Listini riservati con prezzi dedicati e sconti sui veicoli affidati nel mese. Gli sconti valgono su tutto il listino dedicato.", "g": [["i-key", "Rivenditori e concessionarie", "Preparazione alla vendita nel vostro piazzale o showroom: vetture pronte per foto, esposizione e consegna.", [["-10%", "6 vetture al mese"], ["-20%", "12 vetture al mese"], ["Su misura", "oltre le 12 vetture"]]], ["i-truck", "Aziende di trasporto", "Pulizia e igienizzazione delle cabine nella vostra sede: cabina corta, cabina lunga e tetto alto. Mantenimento flotta su appuntamento fisso.", [["-10%", "3 cabine al mese"], ["-20%", "6 cabine al mese"], ["Su misura", "oltre le 6 cabine"]]]]}};
   var sheet=document.getElementById('sheet'),sbody=document.getElementById('sheet-body'),lastBtn=null;
   function ico(id){return '<svg class="ic"><use href="#'+id+'"/></svg>';}
   function openInfo(k,btn){
-    var d=INFO[k];if(!d)return;lastBtn=btn;
+    var d=INFO[k];if(!d)return;lastBtn=btn;if(document.documentElement.classList.contains('is-truck')&&TKI[k])d=Object.assign({},d,{img:TKI[k][0],pos:TKI[k][1]});
     var h='<div class="sh-hero" style="background-image:url('+d.img+');background-position:'+d.pos+'"><span class="sh-badge">'+ico(d.ic)+'</span><h2 id="sheet-title" class="sheet-t">'+d.t+'</h2></div><div class="sh-in"><p class="sh-lead">'+d.lead+'</p>';
     if(d.f){h+='<div class="sh-facts">'+d.f.map(function(f){return '<div class="sh-f"><span class="sh-fi">'+ico(f[0])+'</span><div><strong>'+f[1]+'</strong><p>'+f[2]+'</p></div></div>';}).join('')+'</div>';}
     if(d.g){h+=d.g.map(function(g){return '<div class="sh-g"><div class="sh-gh"><span class="sh-fi">'+ico(g[0])+'</span><strong>'+g[1]+'</strong></div><p>'+g[2]+'</p><div class="sh-tiers">'+g[3].map(function(t){return '<div><b>'+t[0]+'</b><span>'+t[1]+'</span></div>';}).join('')+'</div></div>';}).join('');}
@@ -1013,10 +1202,11 @@ input,textarea{caret-color:var(--cyan)}
   function arr(el,k){return (el.dataset[k]||el.dataset.p).split(',').map(Number);}
   // servizi principali: il pulsante Richiedi diventa Aggiungi
   $('[data-ask]').forEach(function(a){
-    var card=a.closest('.core'), h=card.querySelector('h3,h2'), pe=a.closest('.buyrow').querySelector('[data-p]');
+    var card=a.closest('.core'), h=card.querySelector('h3,h2'), pe=a.closest('.buyrow').querySelector('[data-p],[data-t]');
     var name=h.textContent.trim(), id='s-'+slug(name);
     var im=card.querySelector('.media img');
-    CAT[id]={n:name,k:'s',p:arr(pe,'p'),r:arr(pe,'r'),exp:/esperienza/i.test(name),int:/^interno/i.test(name),img:im?im.getAttribute('src'):'foto-pasta-tampone.jpg',ip:im?(im.style.objectPosition||'50% 50%'):'50% 50%',tag:/esperienza/i.test(name)?'Interno + esterno':(/^interno/i.test(name)?'Abitacolo':'Carrozzeria')};
+    if(pe.dataset.t){CAT[id]={n:name,k:'s',tk:true,t:pe.dataset.t.split(',').map(Number),pkg:!/mantenimento/i.test(name),full:/completa/i.test(name),ic:/mantenimento/i.test(name)?'i-cal':/completa/i.test(name)?'i-shield':'i-truck',tag:/mantenimento/i.test(name)?'Flotta, a intervento':'Cabina'};}
+    else CAT[id]={n:name,k:'s',p:arr(pe,'p'),r:arr(pe,'r'),exp:/esperienza/i.test(name),int:/^interno/i.test(name),img:im?im.getAttribute('src'):'foto-pasta-tampone.jpg',ip:im?(im.style.objectPosition||'50% 50%'):'50% 50%',tag:/esperienza/i.test(name)?'Interno + esterno':(/^interno/i.test(name)?'Abitacolo':'Carrozzeria')};
     var b=document.createElement('button');b.type='button';b.className='ask add';b.dataset.add=id;
     b.innerHTML='<span>Aggiungi</span><i>'+ico('i-cart')+'</i>';b.setAttribute('aria-pressed','false');
     a.parentNode.replaceChild(b,a);
@@ -1027,9 +1217,11 @@ input,textarea{caret-color:var(--cyan)}
     wrap.className='xt-adds';
     var vars=parts.length>1?[[parts[0],' fino a 19"','fino a 19"'],[parts[1],' dal 20"','dal 20"']]:[[pr,'','']];
     vars.forEach(function(v){
-      var id='x-'+slug(name+v[1]);
+      var id=(v[0].dataset&&v[0].dataset.t?'xt-':'x-')+slug(name+v[1]);
       var iu=x.querySelector('.xt-ic use');
-      CAT[id]={n:name+(v[2]?' ('+v[2]+')':''),k:'x',z:x.closest('#xp-int')?'int':'ext',p:arr(v[0],'p'),r:arr(v[0],'r'),ic:iu?iu.getAttribute('href').slice(1):'i-plus'};
+      var tv=v[0].dataset&&v[0].dataset.t;
+      CAT[id]=tv?{n:name,k:'x',z:'tk',tk:true,t:tv.split(',').map(Number),inFull:/tessuto|materasso|frigo|ozono/i.test(name),bed:/materasso/i.test(name),ic:iu?iu.getAttribute('href').slice(1):'i-plus'}
+        :{n:name+(v[2]?' ('+v[2]+')':''),k:'x',z:x.closest('#xp-int')?'int':'ext',p:arr(v[0],'p'),r:arr(v[0],'r'),ic:iu?iu.getAttribute('href').slice(1):'i-plus'};
       var b=document.createElement('button');b.type='button';b.className='xt-add';b.dataset.add=id;b.setAttribute('aria-pressed','false');
       b.innerHTML=ico('i-plus')+'<span>'+(v[2]?v[2]:'Aggiungi')+'</span>';b.setAttribute('aria-label','Aggiungi '+CAT[id].n);
       wrap.appendChild(b);
@@ -1038,7 +1230,7 @@ input,textarea{caret-color:var(--cyan)}
   });
   cart=cart.filter(function(id){return CAT[id];});
   var fab=document.getElementById('cart-fab'), fabN=document.getElementById('cart-n');
-  function priceOf(id){var c=CAT[id];return (st.w==='r'?c.r:c.p)[st.s===null?0:st.s];}
+  function priceOf(id){var c=CAT[id];if(c.tk){var v=c.t[st.c===null?0:st.c];return isNaN(v)?0:v;}return (st.w==='r'?c.r:c.p)[st.s===null?0:st.s];}
   function saveCart(){}
   function paintCart(){
     $('[data-add]').forEach(function(b){var on=cart.indexOf(b.dataset.add)>-1;b.classList.toggle('in',on);b.setAttribute('aria-pressed',on);
@@ -1058,6 +1250,17 @@ input,textarea{caret-color:var(--cyan)}
   document.addEventListener('click',function(e){
     var b=e.target.closest('[data-add]');if(!b)return;
     var id=b.dataset.add,c=CAT[id],k=cart.indexOf(id);
+    if(c.tk){
+      if(k>-1){cart.splice(k,1);}
+      else{
+        if(c.bed&&(st.c===null||st.c===0)){say('Il materasso c\'è solo nelle cabine con cuccetta: scegli cabina lunga o tetto alto.',2800);return;}
+        if(c.inFull&&has(function(x){return x.full;})){say('Già incluso nella Cabina Completa.',2200);return;}
+        if(c.pkg){var o2=drop(function(x){return x.tk&&x.pkg;});if(o2.length)say(c.n+' al posto di '+CAT[o2[0]].n+'.');}
+        if(c.full){var g2=drop(function(x){return x.inFull;});if(g2.length)say('Tolti gli extra già inclusi nella Cabina Completa.');}
+        cart.push(id);fab.classList.remove('bump');void fab.offsetWidth;fab.classList.add('bump');
+      }
+      saveCart();paintCart();return;
+    }
     if(k>-1){
       cart.splice(k,1);
       if(c.int||c.exp){if(!canInt()){var gone=drop(function(x){return x.k==='x'&&x.z==='int';});if(gone.length)say('Tolti anche gli extra dell\'abitacolo: servono con un interno.');}}
@@ -1075,7 +1278,7 @@ input,textarea{caret-color:var(--cyan)}
   function cartCalc(){
     var hasExp=cart.some(function(id){return CAT[id].exp;}), free=hasExp?4:0, rows=[], tot=0;
     cart.forEach(function(id){var c=CAT[id],v=priceOf(id),inc=false;if(c.k==='x'&&free>0){inc=true;free--;v=0;}rows.push({id:id,n:c.n,k:c.k,v:v,inc:inc});tot+=v;});
-    var disc=bfOn&&st.w!=='r';
+    var disc=bfOn&&st.w==='p';
     return {rows:rows,tot:tot,disc:disc,fin:disc?Math.round(tot*BF.k*100)/100:tot,hasExp:hasExp};
   }
   var UK='cebo-cliente-v1', cli={auto:'',nome:'',comune:''};
@@ -1085,7 +1288,8 @@ input,textarea{caret-color:var(--cyan)}
   function waCart(){
     var c=cartCalc(), a=cli.auto.trim(), n=cli.nome.trim(), z=cli.comune.trim();
     var ex=[];
-    if(a||st.s!==null)ex.push('Auto: '+(a?a+(st.s!==null?' (taglia '+N[st.s]+')':''):'taglia '+N[st.s]));
+    if(st.w==='t'){if(a||st.c!==null)ex.push('Mezzi: '+(a?a+(st.c!==null?' (cabina '+CN[st.c]+')':''):'cabina '+CN[st.c]));ex.push('Siamo un\'azienda di trasporto.');}
+    else if(a||st.s!==null)ex.push('Auto: '+(a?a+(st.s!==null?' (taglia '+N[st.s]+')':''):'taglia '+N[st.s]));
     if(st.w==='r')ex.push('Sono un autorivenditore.');
     if(z)ex.push('Zona: '+z);
     if(c.disc)ex.push('Promo: Black Friday -15%');
@@ -1095,19 +1299,20 @@ input,textarea{caret-color:var(--cyan)}
   function fillCart(){
     var c=cartCalc();
     function sel(lbl,key,opts,cur){return '<div class="ct-sel" role="radiogroup" aria-label="'+lbl+'">'+opts.map(function(o){return '<button type="button" role="radio" data-'+key+'="'+o[0]+'" aria-checked="'+(String(cur)===String(o[0]))+'">'+o[1]+'</button>';}).join('')+'</div>';}
-    var who='<div class="ct-sels">'+sel('Tipo di cliente','cw',[['p','Privato'],['r','Autorivenditore']],st.w)+sel('Taglia','cs',[[0,'S'],[1,'M'],[2,'L'],[3,'XL']],st.s)+'</div>';
+    var tkm=st.w==='t';
+    var who='<div class="ct-sels">'+sel('Tipo di cliente','cw',[['p','Privato'],['r','Rivenditore'],['t','Mezzi pesanti']],st.w)+(tkm?sel('Cabina','cc',[[0,'Corta'],[1,'Lunga'],[2,'Tetto alto']],st.c):sel('Taglia','cs',[[0,'S'],[1,'M'],[2,'L'],[3,'XL']],st.s))+'</div>';
     var h='<div class="cart-in">'
       +'<div class="ct-top"><img class="ct-logo" src="logo.png" alt="Cebo Car Detailing" width="900" height="325"></div>'
       +'<div class="ct-band"><h2 id="sheet-title" class="ct-t">Il tuo preventivo</h2>'+who
       +(c.disc?'<span class="seal ct-seal" aria-label="Black Friday, sconto del 15%"><small>Black</small><small>Friday</small><b>-15%</b></span>':'')+'</div>';
     if(!c.rows.length){h+='<div class="ct-body"><p class="cart-empty">Il carrello è vuoto. Aggiungi servizi ed extra con i pulsanti “Aggiungi”.</p></div></div>';sbody.innerHTML=h;return;}
     h+='<div class="ct-body"><div class="ct-sec"><h3 class="ct-h">'+ico('i-cart')+'Hai scelto<span class="ct-n num">'+c.rows.length+'</span></h3><ul class="ct-list">'+c.rows.map(function(r){var d=CAT[r.id];
-      var th=d.k==='s'?'<span class="ct-th"><img src="'+d.img+'" alt="" style="object-position:'+d.ip+'"></span>':'<span class="ct-th ct-ic">'+ico(d.ic)+'</span>';
-      return '<li class="ct-it">'+th+'<div class="ct-tx"><strong>'+r.n+'</strong><span>'+(d.k==='s'?'Servizio · '+d.tag:'Extra · '+(d.z==='int'?'abitacolo':'carrozzeria'))+'</span></div>'
+      var th=(d.k==='s'&&d.img)?'<span class="ct-th"><img src="'+d.img+'" alt="" style="object-position:'+d.ip+'"></span>':'<span class="ct-th ct-ic">'+ico(d.ic)+'</span>';
+      return '<li class="ct-it">'+th+'<div class="ct-tx"><strong>'+r.n+'</strong><span>'+(d.k==='s'?'Servizio · '+d.tag:'Extra · '+(d.z==='tk'?'cabina':d.z==='int'?'abitacolo':'carrozzeria'))+'</span></div>'
         +(r.inc?'<b class="ct-inc">Incluso</b>':'')+'<button type="button" class="cart-rm" data-rm="'+r.id+'" aria-label="Togli '+r.n+'">'+ico('i-x')+'</button></li>';}).join('')+'</ul>'
       +(c.hasExp?'<p class="ct-tip">'+ico('i-spark')+'Con l\'Esperienza Cebo fino a 4 extra sono inclusi.</p>':'')+'</div>';
-    h+='<div class="ct-sec"><h3 class="ct-h">'+ico('i-van')+'La tua auto</h3><div class="ct-form">'
-      +'<label class="ct-f ct-wide"><span>Modello</span><input id="ct-auto" name="auto" autocomplete="off" placeholder="Es. VW Golf 8" value="'+esc(cli.auto)+'"></label>'
+    h+='<div class="ct-sec"><h3 class="ct-h">'+ico(tkm?'i-truck':'i-van')+(tkm?'I vostri mezzi':'La tua auto')+'</h3><div class="ct-form">'
+      +'<label class="ct-f ct-wide"><span>'+(tkm?'Mezzi e numero di cabine':'Modello')+'</span><input id="ct-auto" name="auto" autocomplete="off" placeholder="'+(tkm?'Es. 4 Scania R, 2 Iveco S-Way':'Es. VW Golf 8')+'" value="'+esc(cli.auto)+'"></label>'
       +'<label class="ct-f"><span>Nome</span><input id="ct-nome" name="nome" autocomplete="given-name" placeholder="Il tuo nome" value="'+esc(cli.nome)+'"></label>'
       +'<label class="ct-f"><span>Comune</span><input id="ct-comune" name="comune" autocomplete="address-level2" placeholder="Es. Sona" value="'+esc(cli.comune)+'"></label>'
       +'</div><p class="ct-help">Li inseriamo nel messaggio: così ti rispondiamo con il prezzo esatto e la trasferta per la tua zona.</p></div>';
@@ -1136,14 +1341,18 @@ input,textarea{caret-color:var(--cyan)}
     var r=e.target.closest('[data-rm]');if(r){cart.splice(cart.indexOf(r.dataset.rm),1);saveCart();paintCart();if(!cart.length)closeInfo();return;}
     if(e.target.closest('#cart-clear')){cart=[];saveCart();paintCart();closeInfo();return;}
     var cw=e.target.closest('[data-cw]'),cs=e.target.closest('[data-cs]');
-    if(cw||cs){if(cw)st.w=cw.dataset.cw;else st.s=+cs.dataset.cs;render();fillCart();var f=sbody.querySelector(cw?'[data-cw="'+st.w+'"]':'[data-cs="'+st.s+'"]');if(f)f.focus();}
+    var cc=e.target.closest('[data-cc]');
+    if(cw||cs||cc){if(cw){st.w=cw.dataset.cw;keepKind();}else if(cc)st.c=+cc.dataset.cc;else st.s=+cs.dataset.cs;render();paintCart();fillCart();var f=sbody.querySelector(cw?'[data-cw="'+st.w+'"]':cc?'[data-cc="'+st.c+'"]':'[data-cs="'+st.s+'"]');if(f)f.focus();}
   });
-  // i prezzi nel carrello seguono privato/rivenditore e taglia
-  $('.seg button').forEach(function(b){b.addEventListener('click',function(){setTimeout(paintCart,0);});});
+  // auto e camion non si mescolano nello stesso preventivo
+  function keepKind(){var tk=st.w==='t',n=cart.length;cart=cart.filter(function(id){return !!CAT[id].tk===tk;});if(cart.length<n)say(tk?'Carrello svuotato: i servizi auto non valgono per i mezzi pesanti.':'Carrello svuotato: i servizi per i camion non valgono per le auto.');}
+  // i prezzi nel carrello seguono cliente, taglia e cabina
+  $('.seg button').forEach(function(b){b.addEventListener('click',function(){if(b.dataset.w)keepKind();setTimeout(paintCart,0);});});
   paintCart();
 
 })();
 </script>
 
 
+<script>window.addEventListener('load',function(){document.querySelectorAll('.paused .buyrow .ask').forEach(function(b){b.setAttribute('aria-disabled','true');b.tabIndex=-1;if(b.tagName==='BUTTON')b.disabled=true;var s=b.querySelector('span');if(s)s.textContent='Da marzo';else if(b.firstChild&&b.firstChild.nodeType===3)b.firstChild.nodeValue='Da marzo';});});</script>
 </body></html>
